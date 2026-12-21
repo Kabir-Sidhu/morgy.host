@@ -44,7 +44,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     period: '/month',
     description: 'Lightweight container for testing prototypes, small utility bots, and learning Discord bot development.',
     ctaLabel: 'Start for Free',
-    href: PANEL_LINKS.store,
+    href: `${PANEL_URL}/panel/store/product?id=1`,
     specs: {
       ram: '128 MB DDR4',
       cpu: '0.1 vCPU',
@@ -66,7 +66,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     period: '/month',
     description: 'Entry paid plan at 512 MB RAM, 1 GB NVMe, and 0.2 vCPU for always-on personal and small server bots.',
     ctaLabel: 'Deploy Starter',
-    href: PANEL_LINKS.store,
+    href: `${PANEL_URL}/panel/store/product?id=2`,
     specs: {
       ram: '512 MB DDR4',
       cpu: '0.2 vCPU',
@@ -88,7 +88,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     description: 'Scales linearly at 512 MB RAM, 1 GB NVMe, and 0.2 vCPU per dollar for active community bots.',
     recommended: true,
     ctaLabel: 'Deploy Basic',
-    href: PANEL_LINKS.store,
+    href: `${PANEL_URL}/panel/store/product?id=3`,
     specs: {
       ram: '2 GB DDR4',
       cpu: '0.8 vCPU',
@@ -110,7 +110,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     period: '/month',
     description: 'Higher-capacity allocation at the same per-dollar rate for larger bots and heavier workloads.',
     ctaLabel: 'Deploy Premium',
-    href: PANEL_LINKS.store,
+    href: `${PANEL_URL}/panel/store/product?id=4`,
     specs: {
       ram: '6 GB DDR4',
       cpu: '2.4 vCPU',

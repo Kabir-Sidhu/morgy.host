@@ -62,7 +62,7 @@ export function Navbar({ onOpenModal, onNavigate }: NavbarProps) {
             Documentation
           </button>
           <a
-            href="https://discord.com"
+            href="https://discord.gg/SqXRMSDkh"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1 text-sm font-medium text-zinc-400 transition-colors hover:text-zinc-100"
@@ -128,7 +128,7 @@ export function Navbar({ onOpenModal, onNavigate }: NavbarProps) {
               Documentation
             </button>
             <a
-              href="https://discord.com"
+              href="https://discord.gg/SqXRMSDkh"
               target="_blank"
               rel="noreferrer"
               onClick={() => setMobileOpen(false)}

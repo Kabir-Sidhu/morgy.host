@@ -114,7 +114,7 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="https://discord.com"
+                  href="https://discord.gg/SqXRMSDkh"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 transition-colors hover:text-zinc-100"

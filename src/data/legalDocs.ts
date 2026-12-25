@@ -13,6 +13,7 @@ export interface LegalDoc {
   title: string;
   shortTitle: string;
   content: string;
+  listed?: boolean;
 }
 
 export const LEGAL_DOCS: LegalDoc[] = [
@@ -71,8 +72,11 @@ export const LEGAL_DOCS: LegalDoc[] = [
     title: 'MellowTel & Monetization Disclosure',
     shortTitle: 'MellowTel & Ads',
     content: mellowtelContent,
+    listed: false,
   },
 ];
+
+export const NAV_LEGAL_DOCS: LegalDoc[] = LEGAL_DOCS.filter((doc) => doc.listed !== false);
 
 export function getLegalDocByPath(pathname: string): LegalDoc | undefined {
   const normalized = pathname.replace(/\/+$/, '');

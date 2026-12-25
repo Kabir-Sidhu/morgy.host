@@ -1,5 +1,5 @@
 import { Terminal, ArrowUpRight } from 'lucide-react';
-import { LEGAL_DOCS } from '../data/legalDocs';
+import { NAV_LEGAL_DOCS } from '../data/legalDocs';
 import type { ModalKind } from './Navbar';
 
 interface FooterProps {
@@ -114,7 +114,7 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="https://discord.gg/SqXRMSDkh"
+                  href="https://discord.gg/62C8nQWu62"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 transition-colors hover:text-zinc-100"
@@ -140,7 +140,7 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
               Legal
             </h3>
             <ul className="mt-4 grid grid-cols-1 gap-2 text-sm text-zinc-400">
-              {LEGAL_DOCS.map((doc) => (
+              {NAV_LEGAL_DOCS.map((doc) => (
                 <li key={doc.slug}>
                   <a
                     href={doc.path}

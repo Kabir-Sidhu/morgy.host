@@ -28,11 +28,11 @@ Read Mellowtel's official documents directly:
 
 ---
 
-## 2. Optional Today, Planned Free-Tier & Rewards Integration
+## 2. Optional Participation & AFK Coin Rewards
 
-- **Current Status:** Mellowtel participation is **optional** (and is only active if/when you install a Mellowtel-enabled extension or companion integration and explicitly opt in).
-- **Future Free-Tier Requirement & Rewards:** We plan to integrate Mellowtel into our ecosystem (potentially via a Morgy Host browser extension or partner extension). In the future, **free-tier hosting access** and/or **bonus resource rewards** may be tied to keeping Mellowtel opted in and active, based on usage/contribution.
-- **No Guarantees / Discretionary Rewards:** Rewards, bonus quotas, or free-tier perks are **discretionary, variable, non-transferable, have no cash value**, and cannot be redeemed for currency. We may adjust, pause, or discontinue rewards or free-tier eligibility rules at any time.
+- **Voluntary Overall, Required for AFK Rewards:** Participating in Mellowtel is **optional** for using Morgy Host—you never have to install or enable Mellowtel to hold an account or use paid plans. However, **earning AFK coin rewards** on `dash.morgy.host/plugins/morgy-afk/afk` requires having Mellowtel installed and opted in while the AFK timer runs.
+- **Future Free-Tier & Extension Integration:** We may expand Mellowtel integration (including via a dedicated Morgy Host companion extension) and may link additional free-tier quotas or bonus perks to active opt-in status.
+- **No Guarantees / Discretionary Rewards:** Rewards, AFK coins, bonus quotas, or free-tier perks are **discretionary, variable, non-transferable, have no cash value**, and cannot be redeemed for currency. We may adjust, pause, or discontinue rewards or eligibility rules at any time.
 - **Strictly No Farming / No Alt Accounts:** Using multiple accounts, fake profiles, headless bots, VPN/proxy farms, or tampering with the extension/SDK to inflate rewards is strictly prohibited under our [Acceptable Use Policy](/legal/aup) and results in **permanent account termination and forfeiture of all rewards and hosted servers**.
 
 ---
@@ -44,7 +44,7 @@ You are never locked in. You can stop sharing bandwidth at any time by:
 2. Disabling or uninstalling the browser extension; or
 3. Using Mellowtel's independent global opt-out panel at **[https://www.mellow.tel/user-control](https://www.mellow.tel/user-control)**.
 
-*(Note: If/when free-tier access becomes linked to active participation, opting out may cause your free-tier server to be paused or reclaimed, while paid plans remain unaffected.)*
+*(Note: Opting out or disabling the extension immediately pauses AFK coin earning, and if free-tier access is later tied to active participation, opting out may pause or reclaim free-tier servers. Paid plans remain unaffected.)*
 
 ---
 

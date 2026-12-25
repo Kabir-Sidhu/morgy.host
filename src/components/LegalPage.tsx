@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
-import { ArrowLeft, Mail, ShieldAlert } from 'lucide-react';
-import { LEGAL_DOCS, type LegalDoc } from '../data/legalDocs';
+import { ArrowLeft, Mail } from 'lucide-react';
+import { NAV_LEGAL_DOCS, type LegalDoc } from '../data/legalDocs';
 
 interface LegalPageProps {
   doc: LegalDoc;
@@ -293,7 +293,7 @@ export function LegalPage({ doc, onNavigate }: LegalPageProps) {
                 Legal &amp; Policies
               </p>
               <nav aria-label="Legal documents" className="mt-3 flex flex-wrap gap-2 lg:flex-col lg:gap-1">
-                {LEGAL_DOCS.map((item) => {
+                {NAV_LEGAL_DOCS.map((item) => {
                   const active = item.slug === doc.slug;
                   return (
                     <a
@@ -335,14 +335,6 @@ export function LegalPage({ doc, onNavigate }: LegalPageProps) {
 
           {/* Document Body */}
           <article className="min-w-0 rounded-2xl border border-white/[0.08] bg-[#111114]/90 p-6 sm:p-10 lg:col-span-9">
-            <div className="mb-6 flex items-start gap-3 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-4 py-3 text-xs leading-relaxed text-amber-200/90">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
-              <span>
-                Draft policy template customized for Morgy Host. Provided for operational
-                reference and does not constitute legal advice.
-              </span>
-            </div>
-
             {renderMarkdown(doc.content, onNavigate)}
           </article>
         </div>

@@ -22,11 +22,10 @@ export function PricingSection() {
           {PRICING_PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`relative flex flex-col rounded-2xl border p-6 transition-all duration-200 ${
-                plan.recommended
+              className={`relative flex flex-col rounded-2xl border p-6 transition-all duration-200 ${plan.recommended
                   ? 'border-indigo-500/50 bg-[#111114] shadow-[0_0_40px_-15px_rgba(99,102,241,0.35)]'
                   : 'border-white/[0.08] bg-[#111114]/70 hover:border-white/15'
-              }`}
+                }`}
             >
               {plan.recommended && (
                 <span className="absolute -top-3 right-6 rounded-full border border-indigo-400/40 bg-indigo-500 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-white uppercase">

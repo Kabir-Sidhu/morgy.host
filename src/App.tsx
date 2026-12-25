@@ -12,6 +12,7 @@ import { Footer } from './components/Footer';
 import { LegalPage } from './components/LegalPage';
 import { Modal } from './components/Modal';
 import { getLegalDocByPath } from './data/legalDocs';
+import { initReferralForwarding, rewriteDashboardLinks } from './utils/referral';
 
 const DEFAULT_TITLE = 'Morgy — Your Bots. Always Online.';
 
@@ -53,6 +54,12 @@ export function App() {
       ? `${activeLegalDoc.title} — Morgy Host`
       : DEFAULT_TITLE;
   }, [activeLegalDoc]);
+
+  useEffect(() => initReferralForwarding(), []);
+
+  useEffect(() => {
+    rewriteDashboardLinks();
+  }, [pathname, activeModal]);
 
   const closeModal = () => setActiveModal(null);
 

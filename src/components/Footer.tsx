@@ -1,6 +1,7 @@
 import { Terminal, ArrowUpRight } from 'lucide-react';
 import { NAV_LEGAL_DOCS } from '../data/legalDocs';
 import type { ModalKind } from './Navbar';
+import { TrustpilotWidget } from './TrustpilotWidget';
 
 interface FooterProps {
   onOpenModal: (kind: ModalKind) => void;
@@ -165,7 +166,13 @@ export function Footer({ onOpenModal, onNavigate, onOpenCookiePrefs }: FooterPro
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 text-xs text-zinc-500 sm:flex-row">
+        <div className="mt-10 flex justify-center">
+          <div className="w-full max-w-xs">
+            <TrustpilotWidget />
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 text-xs text-zinc-500 sm:flex-row">
           <p>&copy; {new Date().getFullYear()} Morgy Host. All rights reserved.</p>
           <p>Built for Discord bot developers.</p>
         </div>

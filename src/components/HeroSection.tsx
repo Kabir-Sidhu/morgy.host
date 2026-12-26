@@ -19,7 +19,7 @@ export function HeroSection() {
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-zinc-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              <span>EU nodes operational • Hosted in France</span>
+              <span>EU infrastructure operational • Hosted in France</span>
             </div>
 
             <h1 className="mt-6 text-4xl font-bold tracking-tight text-zinc-50 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
@@ -31,7 +31,7 @@ export function HeroSection() {
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
               Affordable, reliable 24/7 Discord bot hosting built for developers. Deploy Node.js,
-              Python, or Java bots on EU NVMe infrastructure.
+              Python, Java, Bun, Go, and Rust bots on EU NVMe infrastructure.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">

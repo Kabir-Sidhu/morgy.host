@@ -24,31 +24,31 @@ const FEATURES: FeatureItem[] = [
   {
     title: 'Instant Deployment',
     description:
-      'Provision an isolated container in under 10 seconds with pre-configured Node.js, Python, and Java runtimes ready to go.',
+      'Provision an isolated container in seconds with 12 pre-configured runtimes including Node.js, Python, Java, Bun, Go, and Rust ready to go.',
     icon: Zap,
   },
   {
     title: 'DDoS Protection',
     description:
-      'Cloudflare DNS and DDoS mitigation help absorb abusive traffic so your panel and services stay reachable.',
+      'Network-level DDoS mitigation and Cloudflare edge protection help absorb abusive traffic so your dashboard and bots stay reachable.',
     icon: ShieldCheck,
   },
   {
     title: 'NVMe Storage',
     description:
-      'Enterprise-grade NVMe SSD arrays deliver ultra-fast package installs, SQLite reads, and near-instant container boots.',
+      'Fast NVMe SSD storage delivers quick package installs, snappy SQLite reads, and rapid container startups.',
     icon: HardDrive,
   },
   {
     title: 'Automatic Restarts',
     description:
-      'Built-in process supervision detects unexpected crashes or OOM exits and brings your bot back online within seconds.',
+      'Built-in process supervision detects unexpected crashes or exits and brings your bot back online automatically.',
     icon: RotateCw,
   },
   {
-    title: 'Web File Manager',
+    title: 'Web File Manager & SFTP',
     description:
-      'Upload, edit, and organize your bot files, configs, and archives directly in your browser from dash.morgy.host.',
+      'Upload, edit, compress, and extract bot files in your browser or over SFTP, with an included backup slot on every plan.',
     icon: FolderOpen,
   },
 ];

@@ -87,11 +87,11 @@ export function App() {
               <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
                 requirements.txt
               </code>{' '}
-              (Python), or{' '}
+              (Python), or a compiled{' '}
               <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
-                pom.xml
+                .jar
               </code>{' '}
-              (Java) in your project root.
+              (Java) in your project root, uploaded via the web file manager or SFTP.
             </p>
           </div>
           <div>

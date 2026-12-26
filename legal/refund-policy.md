@@ -20,9 +20,9 @@ Except for the **EU / EEA & UK 14-Day Right of Withdrawal** in Section 3 (and ve
 
 ---
 
-## 2. Cancelling Subscriptions
+## 2. Auto-Renewal & Cancellations
 
-You may cancel a recurring paid plan at any time through your dashboard at `https://dash.morgy.host` or by emailing **support@morgy.host** *before* your next billing date. Cancellation stops future renewals; your paid access continues until the end of the already-paid billing cycle (unless terminated earlier for a policy violation), after which the container may be stopped and purged.
+Paid plans run on prepaid 30-day cycles funded from your Morgy Host wallet balance (topped up via Stripe). You may disable auto-renewal at any time through your server settings at `https://dash.morgy.host` or by emailing **support@morgy.host** *before* your next renewal date. Disabling auto-renewal stops future wallet renewals; your paid access continues until the end of the already-paid billing cycle (unless terminated earlier for a policy violation), after which the container may be stopped and purged.
 
 ---
 

@@ -14,7 +14,6 @@
 - **Single Point of Contact for Authorities (DSA Art. 11):** `support@morgy.host` *(for EU Member State authorities, the European Commission, and the European Board for Digital Services; use subject `"EU Authority / DSA Art. 11 Notice"`)*
 - **Single Point of Contact for Service Recipients & Users (DSA Art. 12):** `support@morgy.host` *(direct, human-monitored electronic communication)*
 - **Accepted Languages:** **English** is our primary language of communication. Notices in French or other EU official languages may also be sent and will be reviewed using translation assistance as needed.
-- **Physical Mailing Address:** Available upon verified legal request via `support@morgy.host` *(formal postal address to be published prior to commercial launch)*.
 
 ---
 

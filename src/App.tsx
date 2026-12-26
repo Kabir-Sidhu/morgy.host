@@ -11,6 +11,7 @@ import { FinalCtaSection } from './components/FinalCtaSection';
 import { Footer } from './components/Footer';
 import { LegalPage } from './components/LegalPage';
 import { Modal } from './components/Modal';
+import { CookieNotice } from './components/CookieNotice';
 import { getLegalDocByPath } from './data/legalDocs';
 import { initReferralForwarding, rewriteDashboardLinks } from './utils/referral';
 
@@ -18,6 +19,7 @@ const DEFAULT_TITLE = 'Morgy — Your Bots. Always Online.';
 
 export function App() {
   const [activeModal, setActiveModal] = useState<ModalKind>(null);
+  const [cookiePrefsOpen, setCookiePrefsOpen] = useState(false);
   const [pathname, setPathname] = useState(() => window.location.pathname);
 
   const navigate = useCallback((target: string) => {
@@ -134,7 +136,16 @@ export function App() {
           </>
         )}
       </main>
-      <Footer onOpenModal={setActiveModal} onNavigate={navigate} />
+      <Footer
+        onOpenModal={setActiveModal}
+        onNavigate={navigate}
+        onOpenCookiePrefs={() => setCookiePrefsOpen(true)}
+      />
+      <CookieNotice
+        forceOpen={cookiePrefsOpen}
+        onClose={() => setCookiePrefsOpen(false)}
+        onNavigate={navigate}
+      />
       {renderModalContent()}
     </div>
   );

@@ -87,7 +87,6 @@ Provider will **not** use Customer Personal Data to train, fine-tune, develop, o
 ## Annex 1 — Data Processing Details
 
 - **Provider / Data Importer:** Morgy Host *(unincorporated hosting project)*
-- **Address:** Available upon verified legal request via `support@morgy.host` *(physical address to be added prior to commercial launch)*
 - **Data Protection Contact:** Morgy Host Privacy Contact — **support@morgy.host**
 - **Provider Activities:** Operating Discord bot and lightweight developer container hosting (primarily on EU infrastructure in Lauterbourg, France).
 - **Role:** Processor (or Subprocessor, as applicable)

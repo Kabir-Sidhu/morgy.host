@@ -126,7 +126,7 @@ These Terms remain in effect as long as you access the Service or hold an accoun
 
 ## 11. State-Specific & International Consumer Notices
 
-11.1. **California.** Under Cal. Civ. Code § 1789.3, California users may report complaints to the Complaint Assistance Unit of the Division of Consumer Services of the California Department of Consumer Affairs at 1625 N. Market Blvd., Suite N112, Sacramento, CA 95834, or (800) 952-5210. You may contact Morgy Host at `support@morgy.host`. Physical mailing address details are available upon verified legal request via `support@morgy.host`. For CCPA/CPRA privacy rights, see our [Privacy Policy](/legal/privacy).
+11.1. **California.** Under Cal. Civ. Code § 1789.3, California users may report complaints to the Complaint Assistance Unit of the Division of Consumer Services of the California Department of Consumer Affairs at 1625 N. Market Blvd., Suite N112, Sacramento, CA 95834, or (800) 952-5210. You may contact Morgy Host at `support@morgy.host`. For CCPA/CPRA privacy rights, see our [Privacy Policy](/legal/privacy).
 
 11.2. **Colorado, Connecticut, Virginia, Texas & Other U.S. States.** Residents of states with comprehensive consumer privacy laws may have rights to access, correct, delete, port, or opt out of targeted advertising, sale, or profiling. See our [Privacy Policy](/legal/privacy) for details.
 
@@ -150,7 +150,7 @@ These Terms remain in effect as long as you access the Service or hold an accoun
 
 12.6. **Entire Agreement, Severability & Assignment.** These Terms and the incorporated policies constitute the entire agreement between you and Morgy Host. If any provision is held unenforceable, it will be modified to the minimum extent necessary or severed without affecting the remainder. Our failure to enforce a provision is not a waiver. You may not assign these Terms without our written consent; we may freely assign them (including if Morgy Host incorporates into a legal entity or transfers its assets).
 
-12.7. **Copyright & Contact.** Copyright © 2026 Morgy Host. All rights reserved. General, legal, abuse, and privacy contact: **support@morgy.host** (physical postal address available upon verified legal request via email; formal registered address to be published prior to commercial launch).
+12.7. **Copyright & Contact.** Copyright © 2026 Morgy Host. All rights reserved. General, legal, abuse, and privacy contact: **support@morgy.host**.
 
 ---
 

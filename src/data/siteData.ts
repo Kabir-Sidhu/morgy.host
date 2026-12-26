@@ -53,10 +53,10 @@ export const PRICING_PLANS: PricingPlan[] = [
     },
     features: [
       '24/7 online container (best-effort)',
+      'Free 3-day check-in renewal (1 per account)',
       'Node.js, Python & Java support',
       'Web-based console & file manager',
-      'EU node (France)',
-      'Community Discord support',
+      'EU node (France) & Discord support',
     ],
   },
   {
@@ -100,7 +100,7 @@ export const PRICING_PLANS: PricingPlan[] = [
       '4× per-dollar paid allocation',
       'DDoS protection & auto-restarts',
       'Stripe billing',
-      'Ticket support',
+      'Discord & email support',
     ],
   },
   {
@@ -121,7 +121,7 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Everything in Basic',
       '12× per-dollar paid allocation',
       'Priority uptime monitoring',
-      'Priority ticket support',
+      'Priority Discord & email support',
     ],
   },
 ];
@@ -130,7 +130,7 @@ export const HOW_IT_WORKS_STEPS: StepItem[] = [
   {
     number: '01',
     title: 'Create an account',
-    description: 'Sign up with email on dash.morgy.host and pick a plan that fits your bot.',
+    description: 'Sign in with Discord or Google on dash.morgy.host and pick a plan that fits your bot.',
   },
   {
     number: '02',
@@ -158,7 +158,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How does the Free plan work?',
     answer:
-      'The Free tier gives you a 128 MB RAM, 256 MB NVMe, 0.1 vCPU container with web console access—no credit card required. It is built for small bots and testing, and free-tier resources may be modified or reclaimed at any time.',
+      'The Free tier gives you a 128 MB RAM, 256 MB NVMe, 0.1 vCPU container with web console access—no credit card required (limit 1 Free server per account/IP). Free servers stay active for 3 days at a time and can be renewed for free anytime from your dashboard to keep active bots online; inactive servers suspend automatically.',
   },
   {
     question: 'How do I deploy or update my bot?',
@@ -173,6 +173,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Where can I get help if my bot runs into an issue?',
     answer:
-      'Join our Discord community for peer and staff assistance, browse the documentation for runtime guides, or email support@morgy.host for account-specific help.',
+      'Join our Discord community for peer and staff assistance, check our quickstart guide for runtime setup, or email support@morgy.host for account-specific help.',
   },
 ];

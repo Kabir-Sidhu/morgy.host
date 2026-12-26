@@ -5,9 +5,10 @@ import type { ModalKind } from './Navbar';
 interface FooterProps {
   onOpenModal: (kind: ModalKind) => void;
   onNavigate: (path: string) => void;
+  onOpenCookiePrefs: () => void;
 }
 
-export function Footer({ onOpenModal, onNavigate }: FooterProps) {
+export function Footer({ onOpenModal, onNavigate, onOpenCookiePrefs }: FooterProps) {
   const handleInternalLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();
     onNavigate(path);
@@ -151,6 +152,15 @@ export function Footer({ onOpenModal, onNavigate }: FooterProps) {
                   </a>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenCookiePrefs}
+                  className="transition-colors hover:text-zinc-100"
+                >
+                  Cookie Preferences
+                </button>
+              </li>
             </ul>
           </div>
         </div>

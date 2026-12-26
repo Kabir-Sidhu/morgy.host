@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://morgy.host/sitemap.xml

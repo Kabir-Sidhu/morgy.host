@@ -196,7 +196,6 @@ We may update this Privacy Policy at any time by posting the revised version wit
 
 **Contact Us:**
 - **Email:** **support@morgy.host**
-- **Mailing Address:** Available upon verified legal request via `support@morgy.host` *(formal physical address to be published prior to commercial launch)*.
 
 ---
 

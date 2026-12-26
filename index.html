@@ -8,17 +8,67 @@
       name="description"
       content="Reliable, affordable 24/7 Discord bot hosting built for developers. Deploy Node.js, Python, Java, and more in seconds with NVMe storage and DDoS protection."
     />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="canonical" href="https://morgy.host/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Morgy Host" />
+    <meta property="og:title" content="Morgy — Your Bots. Always Online." />
+    <meta
+      property="og:description"
+      content="Affordable 24/7 Discord bot hosting built for developers. Start free or scale linearly on EU NVMe infrastructure."
+    />
+    <meta property="og:url" content="https://morgy.host/" />
+    <meta property="og:image" content="https://morgy.host/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Morgy — Your Bots. Always Online." />
+    <meta
+      name="twitter:description"
+      content="Affordable 24/7 Discord bot hosting built for developers. Start free or scale linearly on EU NVMe infrastructure."
+    />
+    <meta name="twitter:image" content="https://morgy.host/og-image.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5S4DZLS3"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      (function(){
+        var saved = null;
+        try { saved = localStorage.getItem('morgy_cookie_consent'); } catch (e) {}
+        if (!saved) {
+          var m = document.cookie.match(/(?:^|;\s*)morgy_cookie_consent=(granted|denied)(?:;|$)/);
+          if (m) saved = m[1];
+        }
+        var gpc = navigator.globalPrivacyControl === true;
+        var granted = (saved === 'granted' && !gpc);
+        var state = granted ? 'granted' : 'denied';
+        gtag('consent', 'default', {
+          ad_storage: state,
+          ad_user_data: state,
+          ad_personalization: state,
+          analytics_storage: state,
+          wait_for_update: 500
+        });
+        if (granted) {
+          window.__morgyGtmLoaded = true;
+          dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5S4DZLS3';
+          document.head.appendChild(s);
+        }
+      })();
     </script>
   </head>
   <body class="bg-[#09090b] text-zinc-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">

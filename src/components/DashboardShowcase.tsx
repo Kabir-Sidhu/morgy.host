@@ -147,7 +147,7 @@ export function DashboardShowcase() {
 
             <div className="bg-[#111114] p-4 sm:px-5">
               <div className="flex items-center justify-between text-xs text-zinc-400">
-                <span>NVMe Storage</span>
+                <span>SSD Storage</span>
                 <HardDrive className="h-4 w-4 text-zinc-400" />
               </div>
               <div className="mt-1.5 flex items-baseline justify-between">
@@ -295,7 +295,7 @@ export function DashboardShowcase() {
                 <div className="rounded-xl border border-white/[0.06] bg-[#09090b] p-4">
                   <p className="text-xs font-medium text-zinc-400">Node Region</p>
                   <p className="mt-2 rounded-lg border border-white/[0.06] bg-zinc-900/70 px-3 py-2 font-mono text-xs text-zinc-200">
-                    France • EU (NVMe)
+                    France • EU (SSD)
                   </p>
                   <p className="mt-2 text-xs text-zinc-500">
                     Upload and manage your files directly through the web file manager.

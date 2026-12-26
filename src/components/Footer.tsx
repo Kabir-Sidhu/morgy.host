@@ -34,7 +34,7 @@ export function Footer({ onOpenModal, onNavigate, onOpenCookiePrefs }: FooterPro
               </span>
             </a>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-zinc-400">
-              Developer-focused Discord bot hosting with NVMe storage, DDoS protection, and
+              Developer-focused Discord bot hosting with SSD storage, DDoS protection, and
               predictable pricing.
             </p>
             <a

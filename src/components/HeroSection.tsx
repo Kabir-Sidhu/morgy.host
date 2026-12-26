@@ -31,7 +31,7 @@ export function HeroSection() {
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
               Affordable, reliable 24/7 Discord bot hosting built for developers. Deploy Node.js,
-              Python, Java, Bun, Go, and Rust bots on EU NVMe infrastructure.
+              Python, Java, Bun, Go, and Rust bots on EU SSD infrastructure.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -111,7 +111,7 @@ export function HeroSection() {
 
                 <div className="rounded-xl border border-white/[0.06] bg-zinc-950/70 p-3">
                   <div className="flex items-center justify-between text-[11px] text-zinc-400">
-                    <span>NVMe Disk</span>
+                    <span>SSD Disk</span>
                     <HardDrive className="h-3.5 w-3.5 text-zinc-400" />
                   </div>
                   <p className="mt-1 font-mono text-sm font-semibold text-zinc-100">1.4 GB</p>

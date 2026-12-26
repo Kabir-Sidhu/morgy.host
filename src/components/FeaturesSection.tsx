@@ -18,7 +18,7 @@ const FEATURES: FeatureItem[] = [
   {
     title: '24/7 Hosting',
     description:
-      'Keep your Discord bot online on EU NVMe infrastructure hosted in France without managing a VPS yourself.',
+      'Keep your Discord bot online on EU SSD infrastructure hosted in France without managing a VPS yourself.',
     icon: Clock,
   },
   {
@@ -34,9 +34,9 @@ const FEATURES: FeatureItem[] = [
     icon: ShieldCheck,
   },
   {
-    title: 'NVMe Storage',
+    title: 'SSD Storage',
     description:
-      'Fast NVMe SSD storage delivers quick package installs, snappy SQLite reads, and rapid container startups.',
+      'Fast SSD storage delivers quick package installs, snappy SQLite reads, and rapid container startups.',
     icon: HardDrive,
   },
   {

@@ -13,7 +13,7 @@ export function PricingSection() {
             Simple, predictable hosting plans
           </h2>
           <p className="mt-3 text-base text-zinc-400">
-            Start free while you build. Paid plans scale linearly at 512 MB RAM, 1 GB NVMe, and
+            Start free while you build. Paid plans scale linearly at 512 MB RAM, 1 GB SSD, and
             0.2 vCPU per dollar.
           </p>
         </div>

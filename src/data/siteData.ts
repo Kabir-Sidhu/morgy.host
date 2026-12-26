@@ -48,7 +48,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     specs: {
       ram: '128 MB',
       cpu: '0.1 vCPU',
-      storage: '256 MB NVMe',
+      storage: '256 MB SSD',
       bandwidth: 'Fair use',
     },
     features: [
@@ -64,13 +64,13 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'Starter',
     price: '$1',
     period: '/month',
-    description: 'Entry paid plan at 512 MB RAM, 1 GB NVMe, and 0.2 vCPU for always-on personal and small server bots.',
+    description: 'Entry paid plan at 512 MB RAM, 1 GB SSD, and 0.2 vCPU for always-on personal and small server bots.',
     ctaLabel: 'Deploy Starter',
     href: `${PANEL_URL}/panel?routeName=panel_store_product&id=2`,
     specs: {
       ram: '512 MB',
       cpu: '0.2 vCPU',
-      storage: '1 GB NVMe',
+      storage: '1 GB SSD',
       bandwidth: 'Fair use',
     },
     features: [
@@ -86,14 +86,14 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'Basic',
     price: '$4',
     period: '/month',
-    description: 'Scales linearly at 512 MB RAM, 1 GB NVMe, and 0.2 vCPU per dollar for active community bots.',
+    description: 'Scales linearly at 512 MB RAM, 1 GB SSD, and 0.2 vCPU per dollar for active community bots.',
     recommended: true,
     ctaLabel: 'Deploy Basic',
     href: `${PANEL_URL}/panel?routeName=panel_store_product&id=3`,
     specs: {
       ram: '2 GB',
       cpu: '0.8 vCPU',
-      storage: '4 GB NVMe',
+      storage: '4 GB SSD',
       bandwidth: 'Fair use',
     },
     features: [
@@ -115,7 +115,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     specs: {
       ram: '6 GB',
       cpu: '2.4 vCPU',
-      storage: '12 GB NVMe',
+      storage: '12 GB SSD',
       bandwidth: 'Fair use',
     },
     features: [
@@ -149,7 +149,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What uptime can I expect for my Discord bot?',
     answer:
-      'All bots run on our EU NVMe infrastructure in France with automated health checks and crash recovery. Hosting is provided on a best-effort basis with no formal uptime SLA.',
+      'All bots run on our EU SSD infrastructure in France with automated health checks and crash recovery. Hosting is provided on a best-effort basis with no formal uptime SLA.',
   },
   {
     question: 'Which programming languages and runtimes are supported?',
@@ -159,7 +159,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How does the Free plan work?',
     answer:
-      'The Free tier gives you a 128 MB RAM, 256 MB NVMe, 0.1 vCPU container with web console, file manager, SFTP, and 1 backup slot—no credit card required (limit 1 Free server per account/IP). Free servers stay active for 3 days at a time and can be renewed for free anytime from your dashboard to keep active bots online; inactive servers suspend automatically.',
+      'The Free tier gives you a 128 MB RAM, 256 MB SSD, 0.1 vCPU container with web console, file manager, SFTP, and 1 backup slot—no credit card required (limit 1 Free server per account/IP). Free servers stay active for 3 days at a time and can be renewed for free anytime from your dashboard to keep active bots online; inactive servers suspend automatically.',
   },
   {
     question: 'How do I deploy or update my bot?',
@@ -169,7 +169,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What payment methods are accepted?',
     answer:
-      'Top up your wallet balance securely via Stripe (card payments) and deploy paid plans starting at $1 for 30 days—scaling linearly at 512 MB RAM, 1 GB NVMe, and 0.2 vCPU per dollar. Optional auto-renewal renews from your wallet balance (no surprise card charges) and can be toggled off anytime in server settings. You can also earn bonus wallet credit via our optional AFK & Referral programs. See our Refund Policy for details (all sales final outside our 14-day EU/EEA/UK withdrawal policy).',
+      'Top up your wallet balance securely via Stripe (card payments) and deploy paid plans starting at $1 for 30 days—scaling linearly at 512 MB RAM, 1 GB SSD, and 0.2 vCPU per dollar. Optional auto-renewal renews from your wallet balance (no surprise card charges) and can be toggled off anytime in server settings. You can also earn bonus wallet credit via our optional AFK & Referral programs. See our Refund Policy for details (all sales final outside our 14-day EU/EEA/UK withdrawal policy).',
   },
   {
     question: 'Where can I get help if my bot runs into an issue?',

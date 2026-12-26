@@ -14,7 +14,7 @@ export function FinalCtaSection() {
           Ready to Bring Your Bot Online?
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base text-zinc-400">
-          Launch your Discord bot on fast NVMe containers in seconds—with zero server setup and
+          Launch your Discord bot on fast SSD containers in seconds—with zero server setup and
           24/7 uptime.
         </p>
         <div className="mt-8 flex justify-center">

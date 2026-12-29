@@ -1,48 +1,71 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { FAQ_ITEMS } from '../data/siteData';
 
-export function FaqSection() {
+export function FaqSection({ onNavigate }: { onNavigate: (path: string) => void }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="border-b border-white/[0.06] bg-[#09090b] py-20 sm:py-24">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <p className="text-xs font-semibold tracking-wider text-indigo-400 uppercase">FAQ</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
-            Frequently asked questions
-          </h2>
-          <p className="mt-3 text-base text-zinc-400">
-            Clear answers on runtimes, uptime, billing, and getting started.
-          </p>
-        </div>
+    <section id="faq" className="py-20 sm:py-28">
+      <div className="shell grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <h2 className="title lg:sticky lg:top-28 lg:self-start">Questions, answered.</h2>
 
-        <div className="mt-12 divide-y divide-white/[0.07] rounded-2xl border border-white/[0.07] bg-[#111114]/60">
-          {FAQ_ITEMS.map((item, idx) => {
-            const isOpen = openIndex === idx;
+        <div className="border-b border-line">
+          {FAQ_ITEMS.map((item, i) => {
+            const open = openIndex === i;
             return (
-              <div key={item.question}>
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-white/[0.02]"
-                >
-                  <span className="text-sm font-medium text-zinc-100 sm:text-base">
+              <div key={item.question} className="border-t border-line">
+                <h3>
+                  <button
+                    type="button"
+                    id={`faq-q-${i}`}
+                    aria-expanded={open}
+                    aria-controls={`faq-a-${i}`}
+                    onClick={() => setOpenIndex(open ? null : i)}
+                    className="flex w-full items-center justify-between gap-6 py-5 text-left text-xl font-semibold tracking-[-0.02em]"
+                  >
                     {item.question}
-                  </span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-indigo-400' : ''
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-6 pb-5 text-sm leading-relaxed text-zinc-400">
-                    {item.answer}
+                    <Plus
+                      aria-hidden="true"
+                      className={`size-6 shrink-0 transition-transform duration-400 ease-soft ${open ? 'rotate-45' : ''}`}
+                    />
+                  </button>
+                </h3>
+                <div
+                  id={`faq-a-${i}`}
+                  role="region"
+                  aria-labelledby={`faq-q-${i}`}
+                  className="fold"
+                  data-open={open}
+                >
+                  <div>
+                    <p className="max-w-[40em] pr-10 text-mute">{item.answer}</p>
+                    {item.links && (
+                      <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+                        {item.links.map((link) => {
+                          const internal = link.href.startsWith('/');
+                          const external = link.href.startsWith('http');
+                          return (
+                            <a
+                              key={link.href}
+                              href={link.href}
+                              {...(external && { target: '_blank', rel: 'noreferrer' })}
+                              onClick={(e) => {
+                                if (!internal) return;
+                                e.preventDefault();
+                                onNavigate(link.href);
+                              }}
+                              className="rounded font-semibold text-accent -outline-offset-2 hover:underline"
+                            >
+                              {link.label}
+                            </a>
+                          );
+                        })}
+                      </p>
+                    )}
+                    <div className="h-6" />
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

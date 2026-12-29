@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -9,48 +9,44 @@ interface ModalProps {
   children: React.ReactNode;
 }
 
+/** Native dialog, so focus trapping, Escape and background inertness come from the browser. */
 export function Modal({ isOpen, onClose, title, subtitle, children }: ModalProps) {
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  const ref = useRef<HTMLDialogElement>(null);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (isOpen && !dialog.open) dialog.showModal();
+    if (!isOpen && dialog.open) dialog.close();
+  }, [isOpen]);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={ref}
       aria-labelledby="modal-title"
-      onClick={onClose}
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="sheet m-auto w-[calc(100%-32px)] max-w-[600px] rounded-[28px] bg-white text-ink"
     >
-      <div
-        className="relative w-full max-w-lg rounded-2xl border border-white/10 bg-[#111114] p-6 shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="mb-4 flex items-start justify-between gap-4">
-          <div>
-            <h3 id="modal-title" className="text-lg font-semibold text-zinc-100">
-              {title}
-            </h3>
-            {subtitle && <p className="mt-1 text-sm text-zinc-400">{subtitle}</p>}
-          </div>
+      <div className="p-6 sm:p-9">
+        <div className="flex items-start justify-between gap-4">
+          <h2 id="modal-title" className="text-3xl leading-tight font-[650] tracking-[-0.03em]">
+            {title}
+          </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
-            className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-white/5 hover:text-zinc-100"
+            aria-label="Close"
+            className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-full bg-mist transition-colors hover:bg-line"
           >
-            <X className="h-5 w-5" />
+            <X className="size-5" />
           </button>
         </div>
-        <div className="text-sm leading-relaxed text-zinc-300">{children}</div>
+        {subtitle && <p className="mt-2 text-mute">{subtitle}</p>}
+        <div className="mt-6">{children}</div>
       </div>
-    </div>
+    </dialog>
   );
 }

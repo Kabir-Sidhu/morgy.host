@@ -44,13 +44,13 @@ export function TrustpilotWidget() {
       data-businessunit-id="6b2fcfd046fbc1aa00a19d33"
       data-style-height="52px"
       data-style-width="100%"
-      data-theme="dark"
+      data-theme="light"
     >
       <a
         href="https://www.trustpilot.com/review/morgy.host"
         target="_blank"
         rel="noopener noreferrer"
-        className="text-sm text-zinc-400 transition-colors hover:text-zinc-200"
+        className="text-mute transition-colors hover:text-ink"
       >
         Review us on Trustpilot
       </a>

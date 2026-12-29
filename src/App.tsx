@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navbar, type ModalKind } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { TechStackSection } from './components/TechStackSection';
@@ -10,7 +10,7 @@ import { FaqSection } from './components/FaqSection';
 import { FinalCtaSection } from './components/FinalCtaSection';
 import { Footer } from './components/Footer';
 import { LegalPage } from './components/LegalPage';
-import { Modal } from './components/Modal';
+import { QuickstartModal } from './components/QuickstartModal';
 import { CookieNotice } from './components/CookieNotice';
 import { getLegalDocByPath } from './data/legalDocs';
 import { initReferralForwarding, rewriteDashboardLinks } from './utils/referral';
@@ -22,6 +22,8 @@ export function App() {
   const [cookiePrefsOpen, setCookiePrefsOpen] = useState(false);
   const [pathname, setPathname] = useState(() => window.location.pathname);
 
+  const currentPath = useRef(pathname);
+
   const navigate = useCallback((target: string) => {
     const [pathPart, hashPart] = target.split('#');
     const nextPath = pathPart || '/';
@@ -30,19 +32,22 @@ export function App() {
       window.history.pushState({}, '', hashPart ? `${nextPath}#${hashPart}` : nextPath);
     }
 
+    const samePage = nextPath === currentPath.current;
+    currentPath.current = nextPath;
     setPathname(nextPath);
 
-    if (hashPart) {
-      requestAnimationFrame(() => {
-        document.getElementById(hashPart)?.scrollIntoView({ behavior: 'smooth' });
-      });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    // Glide within a page, but arrive at a new one already in place.
+    const behavior: ScrollBehavior = samePage ? 'auto' : 'instant';
+    requestAnimationFrame(() => {
+      const target = hashPart ? document.getElementById(hashPart) : null;
+      if (target) target.scrollIntoView({ behavior });
+      else window.scrollTo({ top: 0, behavior });
+    });
   }, []);
 
   useEffect(() => {
     const handlePopState = () => {
+      currentPath.current = window.location.pathname;
       setPathname(window.location.pathname);
     };
     window.addEventListener('popstate', handlePopState);
@@ -57,69 +62,21 @@ export function App() {
       : DEFAULT_TITLE;
   }, [activeLegalDoc]);
 
+  // The sections don't exist yet when the browser first looks for the URL's #hash.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
   useEffect(() => initReferralForwarding(), []);
 
   useEffect(() => {
     rewriteDashboardLinks();
   }, [pathname, activeModal]);
 
-  const closeModal = () => setActiveModal(null);
-
-  const renderModalContent = () => {
-    if (activeModal !== 'docs') return null;
-
-    return (
-      <Modal
-        isOpen
-        onClose={closeModal}
-        title="Quickstart Documentation"
-        subtitle="Prepare your Discord bot for 24/7 container deployment"
-      >
-        <div className="space-y-4">
-          <div>
-            <h4 className="font-medium text-zinc-100">1. Entry File &amp; Dependencies</h4>
-            <p className="mt-1 text-zinc-400">
-              Include a{' '}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
-                package.json
-              </code>{' '}
-              (Node.js),{' '}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
-                requirements.txt
-              </code>{' '}
-              (Python), or a compiled{' '}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
-                .jar
-              </code>{' '}
-              (Java) in your project root, uploaded via the web file manager or SFTP.
-            </p>
-          </div>
-          <div>
-            <h4 className="font-medium text-zinc-100">2. Environment Variables</h4>
-            <p className="mt-1 text-zinc-400">
-              Never commit your Discord bot token to Git. Store{' '}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
-                DISCORD_TOKEN
-              </code>{' '}
-              in your container&apos;s{' '}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
-                .env
-              </code>{' '}
-              file.
-            </p>
-          </div>
-          <div className="rounded-xl border border-white/[0.07] bg-[#09090b] p-3 font-mono text-xs text-zinc-300">
-            <div className="text-zinc-500"># Example Node.js start script</div>
-            <div>&quot;scripts&quot;: &#123; &quot;start&quot;: &quot;node dist/index.js&quot; &#125;</div>
-          </div>
-        </div>
-      </Modal>
-    );
-  };
-
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100">
-      <Navbar onOpenModal={setActiveModal} onNavigate={navigate} />
+    <>
+      <Navbar overHero={!activeLegalDoc} onOpenModal={setActiveModal} onNavigate={navigate} />
       <main>
         {activeLegalDoc ? (
           <LegalPage doc={activeLegalDoc} onNavigate={navigate} />
@@ -131,7 +88,7 @@ export function App() {
             <DashboardShowcase />
             <HowItWorksSection />
             <PricingSection />
-            <FaqSection />
+            <FaqSection onNavigate={navigate} />
             <FinalCtaSection />
           </>
         )}
@@ -146,8 +103,8 @@ export function App() {
         onClose={() => setCookiePrefsOpen(false)}
         onNavigate={navigate}
       />
-      {renderModalContent()}
-    </div>
+      <QuickstartModal isOpen={activeModal === 'docs'} onClose={() => setActiveModal(null)} />
+    </>
   );
 }
 

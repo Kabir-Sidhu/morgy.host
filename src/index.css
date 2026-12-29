@@ -1,26 +1,243 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-ink: #14161b;
+  --color-mute: #5a5f69;
+  --color-line: #dfe1e6;
+  --color-mist: #f4f4f6;
+  --color-accent: #4a3fe0;
+  --color-accent-deep: #392fc0;
+  --color-live: #23a55a;
+  --color-night: #0d0e12;
+  --color-panel: #17181d;
+
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 @layer base {
   html {
+    color-scheme: light;
     scroll-behavior: smooth;
-    background-color: #09090b;
-    color: #f4f4f5;
+    scroll-padding-top: 72px;
+    background: #fff;
+    color: var(--color-ink);
   }
 
   body {
     font-family: var(--font-sans);
-    overflow-x: hidden;
+    font-size: 17px;
+    line-height: 1.5;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button, summary, [role="tab"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+
+  .on-dark .on-light :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  ::selection {
+    background: #d9d6fb;
   }
 }
 
-.bg-grid-subtle {
-  background-size: 48px 48px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+@utility shell {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+
+@utility title {
+  font-size: clamp(2.125rem, 4.6vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  font-weight: 650;
+}
+
+@utility lede {
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  line-height: 1.45;
+  letter-spacing: -0.008em;
+}
+
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding-inline: 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  white-space: nowrap;
+  transition: background-color 0.25s, color 0.25s, transform 0.25s var(--ease-soft);
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Sky: a full scene per time of day, cross-faded by opacity only. */
+.sky {
+  container-type: size;
+}
+
+.sky [data-layer] {
+  position: absolute;
+  inset: 0;
+}
+
+.sky-night { background: linear-gradient(#070d24, #13235a 52%, #3658a6); }
+.sky-dawn { background: linear-gradient(#1d3a6e, #5b5f8f 52%, #f6b48c 88%); }
+.sky-dusk { background: linear-gradient(#1f2a5a, #87435f 52%, #f39050 88%); }
+.sky-day { background: linear-gradient(#0d50ae, #2470d0 52%, #b4dcf6 90%); }
+
+.orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 76px;
+  height: 76px;
+  margin: -38px;
+  border-radius: 50%;
+}
+
+/* 24-hour scrubber */
+.scrub {
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: none;
+  cursor: grab;
+}
+
+.scrub:active { cursor: grabbing; }
+
+.scrub::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #13235a 0 18%, #f0a884 27%, #58a0e8 36% 66%, #ec8a52 79%, #13235a 88%);
+}
+
+.scrub::-moz-range-track {
+  height: 8px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #13235a 0 18%, #f0a884 27%, #58a0e8 36% 66%, #ec8a52 79%, #13235a 88%);
+}
+
+.scrub::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(20 22 27 / 0.12), 0 2px 6px rgb(20 22 27 / 0.28);
+}
+
+.scrub::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(20 22 27 / 0.12), 0 2px 6px rgb(20 22 27 / 0.28);
+}
+
+/* Disclosure that animates to its natural height */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.4s var(--ease-soft), visibility 0.4s;
+}
+
+.fold[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.fold > div {
+  overflow: hidden;
+}
+
+/* Dialog */
+.sheet {
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition: opacity 0.3s, transform 0.4s var(--ease-soft), overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+
+.sheet[open] {
+  opacity: 1;
+  transform: none;
+}
+
+.sheet::backdrop {
+  background: rgb(13 14 18 / 0.5);
+}
+
+@starting-style {
+  .sheet[open] {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .trace {
+      animation: trace linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 48%;
+    }
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0.2; transform: translateY(36px); }
+}
+
+@keyframes trace {
+  from { clip-path: inset(0 48% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

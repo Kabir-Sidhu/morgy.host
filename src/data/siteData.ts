@@ -7,15 +7,18 @@ export const PANEL_LINKS = {
   store: `${PANEL_URL}/panel?routeName=panel_store`,
 } as const;
 
+export const DISCORD_URL = 'https://discord.gg/62C8nQWu62';
+export const SUPPORT_EMAIL = 'support@morgy.host';
+
 export interface PricingPlan {
   id: string;
   name: string;
   price: string;
-  period: string;
   description: string;
   recommended?: boolean;
   ctaLabel: string;
   href: string;
+  ramMb: number;
   specs: {
     ram: string;
     cpu: string;
@@ -28,10 +31,10 @@ export interface PricingPlan {
 export interface FaqItem {
   question: string;
   answer: string;
+  links?: { label: string; href: string }[];
 }
 
 export interface StepItem {
-  number: string;
   title: string;
   description: string;
 }
@@ -41,139 +44,122 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: 'free',
     name: 'Free',
     price: '$0',
-    period: '/month',
-    description: 'Lightweight container for testing prototypes, small utility bots, and learning Discord bot development.',
-    ctaLabel: 'Start for Free',
+    description: 'For prototypes, small utility bots and learning.',
+    ctaLabel: 'Start free',
     href: `${PANEL_URL}/panel?routeName=panel_store_product&id=1`,
-    specs: {
-      ram: '128 MB',
-      cpu: '0.1 vCPU',
-      storage: '256 MB SSD',
-      bandwidth: 'Fair use',
-    },
+    ramMb: 128,
+    specs: { ram: '128 MB', cpu: '0.1 vCPU', storage: '256 MB SSD', bandwidth: 'Fair use' },
     features: [
-      '24/7 online container (best-effort)',
-      'Free 3-day check-in renewal (1 per account)',
-      '12 pre-installed runtimes (Node.js, Python, Java & more)',
-      'Web console, file manager & SFTP access',
-      '1 backup slot & Discord support',
+      '24/7 container, best effort',
+      'Free renewal every 3 days, 1 server per account',
+      'All 12 runtimes',
+      'Web console, file manager and SFTP',
+      '1 backup slot',
+      'Discord support',
     ],
   },
   {
     id: 'starter',
     name: 'Starter',
     price: '$1',
-    period: '/month',
-    description: 'Entry paid plan at 512 MB RAM, 1 GB SSD, and 0.2 vCPU for always-on personal and small server bots.',
-    ctaLabel: 'Deploy Starter',
+    description: 'For personal bots and small servers.',
+    ctaLabel: 'Choose Starter',
     href: `${PANEL_URL}/panel?routeName=panel_store_product&id=2`,
-    specs: {
-      ram: '512 MB',
-      cpu: '0.2 vCPU',
-      storage: '1 GB SSD',
-      bandwidth: 'Fair use',
-    },
+    ramMb: 512,
+    specs: { ram: '512 MB', cpu: '0.2 vCPU', storage: '1 GB SSD', bandwidth: 'Fair use' },
     features: [
-      '30-day prepaid cycle (no 3-day check-in)',
-      '1× per-dollar paid allocation',
-      '12 pre-installed runtimes & 1 backup slot',
-      'Web console, file manager & SFTP access',
-      'DDoS protection & automatic crash restarts',
+      '30 days prepaid, no 3-day check-in',
+      'All 12 runtimes',
+      'Web console, file manager and SFTP',
+      '1 backup slot',
+      'DDoS protection',
+      'Automatic crash restarts',
     ],
   },
   {
     id: 'basic',
     name: 'Basic',
     price: '$4',
-    period: '/month',
-    description: 'Scales linearly at 512 MB RAM, 1 GB SSD, and 0.2 vCPU per dollar for active community bots.',
+    description: 'For active community bots.',
     recommended: true,
-    ctaLabel: 'Deploy Basic',
+    ctaLabel: 'Choose Basic',
     href: `${PANEL_URL}/panel?routeName=panel_store_product&id=3`,
-    specs: {
-      ram: '2 GB',
-      cpu: '0.8 vCPU',
-      storage: '4 GB SSD',
-      bandwidth: 'Fair use',
-    },
+    ramMb: 2048,
+    specs: { ram: '2 GB', cpu: '0.8 vCPU', storage: '4 GB SSD', bandwidth: 'Fair use' },
     features: [
       'Everything in Starter',
-      '4× per-dollar paid allocation',
-      'DDoS protection & automatic crash restarts',
-      'Stripe wallet billing with optional auto-renewal',
-      'Discord & email support',
+      '4× the Starter resources',
+      'Stripe wallet billing, optional auto-renewal',
+      'Discord and email support',
     ],
   },
   {
     id: 'premium',
     name: 'Premium',
     price: '$12',
-    period: '/month',
-    description: 'Higher-capacity allocation at the same per-dollar rate for larger bots and heavier workloads.',
-    ctaLabel: 'Deploy Premium',
+    description: 'For larger bots and heavier workloads.',
+    ctaLabel: 'Choose Premium',
     href: `${PANEL_URL}/panel?routeName=panel_store_product&id=4`,
-    specs: {
-      ram: '6 GB',
-      cpu: '2.4 vCPU',
-      storage: '12 GB SSD',
-      bandwidth: 'Fair use',
-    },
+    ramMb: 6144,
+    specs: { ram: '6 GB', cpu: '2.4 vCPU', storage: '12 GB SSD', bandwidth: 'Fair use' },
     features: [
       'Everything in Basic',
-      '12× per-dollar paid allocation',
-      'High-capacity headroom for larger bots & shards',
-      'Priority Discord & email support',
+      '12× the Starter resources',
+      'Headroom for large bots and shards',
+      'Priority Discord and email support',
     ],
   },
 ];
 
 export const HOW_IT_WORKS_STEPS: StepItem[] = [
   {
-    number: '01',
     title: 'Create an account',
-    description: 'Sign in with Discord or Google on dash.morgy.host and pick a plan that fits your bot.',
+    description: 'Sign in with Discord or Google at dash.morgy.host and pick a plan.',
   },
   {
-    number: '02',
     title: 'Upload your bot',
-    description: 'Upload your project files or archives via the web file manager or SFTP directly inside the control panel.',
+    description: 'Add your files or an archive in the web file manager, or use SFTP.',
   },
   {
-    number: '03',
-    title: 'Deploy and keep it running',
-    description: 'Hit start and monitor live console logs while automatic crash restarts and DDoS protection help keep your bot online.',
+    title: 'Press start',
+    description: 'Watch the live console. Crash restarts and DDoS protection help keep it online.',
   },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'What uptime can I expect for my Discord bot?',
+    question: 'What uptime can I expect?',
     answer:
-      'All bots run on our EU SSD infrastructure in France with automated health checks and crash recovery. Hosting is provided on a best-effort basis with no formal uptime SLA.',
+      'Bots run on our SSD servers in France, with automated health checks and crash recovery. Hosting is best effort. There is no formal uptime SLA.',
   },
   {
-    question: 'Which programming languages and runtimes are supported?',
+    question: 'Which languages and runtimes can I use?',
     answer:
-      'We provide 12 pre-configured runtimes out of the box: Node.js (discord.js, Eris, Nodemon), Python (discord.py, py-cord, nextcord), Java (JDA, Javacord), TypeScript, Go, Rust, Bun, Deno, C# (.NET), Dart, Elixir, and Luvit.',
+      'Twelve are ready to go: Node.js (discord.js, Eris, Nodemon), Python (discord.py, py-cord, nextcord), Java (JDA, Javacord), TypeScript, Go, Rust, Bun, Deno, C# (.NET), Dart, Elixir and Luvit.',
   },
   {
     question: 'How does the Free plan work?',
     answer:
-      'The Free tier gives you a 128 MB RAM, 256 MB SSD, 0.1 vCPU container with web console, file manager, SFTP, and 1 backup slot—no credit card required (limit 1 Free server per account/IP). Free servers stay active for 3 days at a time and can be renewed for free anytime from your dashboard to keep active bots online; inactive servers suspend automatically.',
+      'You get a container with 128 MB RAM, 256 MB SSD and 0.1 vCPU, plus the web console, file manager, SFTP and 1 backup slot. No credit card needed. The limit is 1 Free server per account or IP. A Free server runs for 3 days at a time, and you can renew it for free from your dashboard whenever you like. If you don’t renew, it is suspended automatically.',
   },
   {
     question: 'How do I deploy or update my bot?',
     answer:
-      'Upload your project files or archives directly through the built-in web file manager (with archive extraction and URL import) or over SFTP inside dash.morgy.host, and manage startups, backups, and live logs from the web console.',
+      'Upload your files or an archive in the web file manager at dash.morgy.host, or over SFTP. The file manager can also extract archives and import from a URL. Startup settings, backups and live logs are in the same panel.',
   },
   {
-    question: 'What payment methods are accepted?',
+    question: 'How do I pay?',
     answer:
-      'Top up your wallet balance securely via Stripe (card payments) and deploy paid plans starting at $1 for 30 days—scaling linearly at 512 MB RAM, 1 GB SSD, and 0.2 vCPU per dollar. Optional auto-renewal renews from your wallet balance (no surprise card charges) and can be toggled off anytime in server settings. You can also earn bonus wallet credit via our optional AFK & Referral programs. See our Refund Policy for details (all sales final outside our 14-day EU/EEA/UK withdrawal policy).',
+      'Top up your wallet by card through Stripe, then use the balance for any paid plan. Plans start at $1 for 30 days, and each dollar adds 512 MB RAM, 1 GB SSD and 0.2 vCPU. Auto-renewal is optional, draws only from your wallet, and can be turned off anytime in server settings. You can also earn wallet credit through our optional AFK and referral programs. All sales are final outside our 14-day EU/EEA/UK withdrawal policy.',
+    links: [{ label: 'Read the Refund Policy', href: '/legal/refunds' }],
   },
   {
-    question: 'Where can I get help if my bot runs into an issue?',
+    question: 'Where do I get help?',
     answer:
-      'Join our Discord community for peer and staff assistance, check our quickstart guide for runtime setup, or email support@morgy.host for account-specific help.',
+      'Ask staff and other developers in our Discord, or check the quickstart guide for runtime setup. For help with your account, email us.',
+    links: [
+      { label: 'Join the Discord', href: DISCORD_URL },
+      { label: SUPPORT_EMAIL, href: `mailto:${SUPPORT_EMAIL}` },
+    ],
   },
 ];

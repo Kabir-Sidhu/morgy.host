@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
-import { ArrowLeft, Mail } from 'lucide-react';
 import { NAV_LEGAL_DOCS, type LegalDoc } from '../data/legalDocs';
+import { SUPPORT_EMAIL } from '../data/siteData';
 
 interface LegalPageProps {
   doc: LegalDoc;
@@ -32,7 +32,7 @@ function renderInline(text: string, onNavigate: (path: string) => void, keyPrefi
               e.preventDefault();
               onNavigate(href);
             }}
-            className="font-medium text-indigo-400 underline decoration-indigo-400/40 underline-offset-2 transition-colors hover:text-indigo-300"
+            className="font-medium text-accent underline decoration-accent/30 underline-offset-3 transition-colors hover:decoration-accent"
           >
             {label}
           </a>,
@@ -44,7 +44,7 @@ function renderInline(text: string, onNavigate: (path: string) => void, keyPrefi
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="font-medium text-indigo-400 underline decoration-indigo-400/40 underline-offset-2 transition-colors hover:text-indigo-300"
+            className="font-medium text-accent underline decoration-accent/30 underline-offset-3 transition-colors hover:decoration-accent"
           >
             {label}
           </a>,
@@ -52,7 +52,7 @@ function renderInline(text: string, onNavigate: (path: string) => void, keyPrefi
       }
     } else if (match[4] !== undefined) {
       parts.push(
-        <strong key={key} className="font-semibold text-zinc-100">
+        <strong key={key} className="font-semibold text-ink">
           {renderInline(match[4], onNavigate, `${key}-b`)}
         </strong>,
       );
@@ -60,14 +60,14 @@ function renderInline(text: string, onNavigate: (path: string) => void, keyPrefi
       parts.push(
         <code
           key={key}
-          className="rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-[0.85em] text-indigo-200"
+          className="rounded-md bg-mist px-1.5 py-0.5 font-mono text-[0.85em] break-words text-ink"
         >
           {match[5]}
         </code>,
       );
     } else if (match[6] !== undefined) {
       parts.push(
-        <em key={key} className="italic text-zinc-300">
+        <em key={key} className="italic">
           {renderInline(match[6], onNavigate, `${key}-i`)}
         </em>,
       );
@@ -111,7 +111,7 @@ function renderMarkdown(content: string, onNavigate: (path: string) => void): Re
     }
 
     if (/^---+$/.test(line)) {
-      nodes.push(<hr key={`hr-${i}`} className="my-8 border-white/[0.08]" />);
+      nodes.push(<hr key={`hr-${i}`} className="my-10 border-line" />);
       i++;
       continue;
     }
@@ -125,7 +125,7 @@ function renderMarkdown(content: string, onNavigate: (path: string) => void): Re
         nodes.push(
           <h1
             key={`h1-${i}`}
-            className="text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl"
+            className="title mb-6"
           >
             {renderInline(text, onNavigate, `h1-${i}`)}
           </h1>,
@@ -134,14 +134,14 @@ function renderMarkdown(content: string, onNavigate: (path: string) => void): Re
         nodes.push(
           <h2
             key={`h2-${i}`}
-            className="mt-10 border-b border-white/[0.07] pb-2 text-xl font-semibold tracking-tight text-zinc-100"
+            className="mt-10 text-[1.625rem] leading-tight font-semibold tracking-[-0.025em]"
           >
             {renderInline(text, onNavigate, `h2-${i}`)}
           </h2>,
         );
       } else {
         nodes.push(
-          <h3 key={`h3-${i}`} className="mt-6 text-base font-semibold text-zinc-200">
+          <h3 key={`h3-${i}`} className="mt-7 text-lg font-semibold">
             {renderInline(text, onNavigate, `h3-${i}`)}
           </h3>,
         );
@@ -162,10 +162,10 @@ function renderMarkdown(content: string, onNavigate: (path: string) => void): Re
       nodes.push(
         <div
           key={`tbl-${i}`}
-          className="my-5 overflow-x-auto rounded-xl border border-white/[0.08] bg-zinc-950/60"
+          className="my-6 overflow-x-auto rounded-2xl bg-mist"
         >
-          <table className="w-full min-w-[540px] border-collapse text-left text-sm">
-            <thead className="border-b border-white/[0.08] bg-white/[0.03] text-xs font-semibold tracking-wide text-zinc-300 uppercase">
+          <table className="w-full min-w-[540px] border-collapse text-left text-[15px]">
+            <thead className="border-b border-line font-semibold">
               <tr>
                 {headers.map((h, idx) => (
                   <th key={idx} className="px-4 py-3">
@@ -174,7 +174,7 @@ function renderMarkdown(content: string, onNavigate: (path: string) => void): Re
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.06] text-zinc-400">
+            <tbody className="divide-y divide-line">
               {rows.map((row, rIdx) => (
                 <tr key={rIdx} className="align-top">
                   {row.map((cell, cIdx) => (
@@ -201,7 +201,7 @@ function renderMarkdown(content: string, onNavigate: (path: string) => void): Re
       nodes.push(
         <blockquote
           key={`bq-${i}`}
-          className="my-5 space-y-2 rounded-r-xl border-l-2 border-indigo-400/70 bg-indigo-500/[0.06] px-5 py-4 text-sm leading-relaxed text-zinc-300"
+          className="my-6 space-y-2 rounded-2xl bg-mist px-6 py-5"
         >
           {quoteLines.map((ql, qIdx) =>
             ql ? (
@@ -221,7 +221,7 @@ function renderMarkdown(content: string, onNavigate: (path: string) => void): Re
         i++;
       }
       nodes.push(
-        <ul key={`ul-${i}`} className="my-4 list-disc space-y-2 pl-6 text-sm leading-relaxed text-zinc-300">
+        <ul key={`ul-${i}`} className="my-4 list-disc space-y-2 pl-6">
           {items.map((item, idx) => (
             <li key={idx}>{renderInline(item, onNavigate, `ul-${i}-${idx}`)}</li>
           ))}
@@ -238,7 +238,7 @@ function renderMarkdown(content: string, onNavigate: (path: string) => void): Re
         i++;
       }
       nodes.push(
-        <ol key={`ol-${i}`} className="my-4 list-decimal space-y-2 pl-6 text-sm leading-relaxed text-zinc-300">
+        <ol key={`ol-${i}`} className="my-4 list-decimal space-y-2 pl-6">
           {items.map((item, idx) => (
             <li key={idx}>{renderInline(item, onNavigate, `ol-${i}-${idx}`)}</li>
           ))}
@@ -260,7 +260,7 @@ function renderMarkdown(content: string, onNavigate: (path: string) => void): Re
     }
     const paraText = paraLines.join(' ');
     nodes.push(
-      <p key={`p-${i}`} className="my-3.5 text-sm leading-relaxed text-zinc-300">
+      <p key={`p-${i}`} className="my-4">
         {renderInline(paraText, onNavigate, `p-${i}`)}
       </p>,
     );
@@ -271,73 +271,45 @@ function renderMarkdown(content: string, onNavigate: (path: string) => void): Re
 
 export function LegalPage({ doc, onNavigate }: LegalPageProps) {
   return (
-    <section className="border-b border-white/[0.06] bg-[#09090b] py-12 sm:py-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <a
-          href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/');
-          }}
-          className="inline-flex items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-zinc-100"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Morgy.host
-        </a>
-
-        <div className="mt-8 grid gap-10 lg:grid-cols-12">
-          {/* Policy Navigation */}
-          <aside className="lg:col-span-3">
-            <div className="lg:sticky lg:top-24">
-              <p className="text-xs font-semibold tracking-wider text-zinc-400 uppercase">
-                Legal &amp; Policies
-              </p>
-              <nav aria-label="Legal documents" className="mt-3 flex flex-wrap gap-2 lg:flex-col lg:gap-1">
-                {NAV_LEGAL_DOCS.map((item) => {
-                  const active = item.slug === doc.slug;
-                  return (
-                    <a
-                      key={item.slug}
-                      href={item.path}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate(item.path);
-                      }}
-                      className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                        active
-                          ? 'border border-indigo-500/40 bg-indigo-500/15 text-indigo-300'
-                          : 'border border-transparent text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100'
-                      }`}
-                    >
-                      {item.shortTitle}
-                    </a>
-                  );
-                })}
-              </nav>
-
-              <div className="mt-6 rounded-xl border border-white/[0.07] bg-[#111114] p-4 text-xs text-zinc-400">
-                <div className="flex items-center gap-2 font-medium text-zinc-200">
-                  <Mail className="h-3.5 w-3.5 text-indigo-400" />
-                  Legal &amp; Privacy Contact
-                </div>
+    <section className="pt-28 pb-24 sm:pt-36">
+      <div className="shell grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-20">
+        <aside className="lg:sticky lg:top-28 lg:self-start">
+          <nav
+            aria-label="Legal documents"
+            className="-mx-5 flex gap-1 overflow-x-auto px-5 [scrollbar-width:none] lg:-mx-4 lg:flex-col lg:overflow-visible lg:px-0"
+          >
+            {NAV_LEGAL_DOCS.map((item) => {
+              const active = item.slug === doc.slug;
+              return (
                 <a
-                  href="mailto:support@morgy.host"
-                  className="mt-1.5 block font-mono text-indigo-400 hover:text-indigo-300"
+                  key={item.slug}
+                  href={item.path}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(item.path);
+                  }}
+                  className={`shrink-0 rounded-full px-4 py-2.5 text-[15px] font-medium transition-colors ${
+                    active ? 'bg-ink text-white' : 'text-mute hover:text-ink'
+                  }`}
                 >
-                  support@morgy.host
+                  {item.shortTitle}
                 </a>
-                <p className="mt-2 leading-relaxed text-zinc-500">
-                  Also handles abuse reports, DMCA notices, GDPR/DPDP requests, and EU DSA contact.
-                </p>
-              </div>
-            </div>
-          </aside>
+              );
+            })}
+          </nav>
+          <div className="mt-8 hidden text-[15px] text-mute lg:block">
+            <p>Legal, privacy, abuse, DMCA, GDPR/DPDP and EU DSA contact:</p>
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="mt-1 inline-block font-semibold text-accent hover:underline"
+            >
+              {SUPPORT_EMAIL}
+            </a>
+          </div>
+        </aside>
 
-          {/* Document Body */}
-          <article className="min-w-0 rounded-2xl border border-white/[0.08] bg-[#111114]/90 p-6 sm:p-10 lg:col-span-9">
-            {renderMarkdown(doc.content, onNavigate)}
-          </article>
-        </div>
+        <article className="max-w-[720px] min-w-0">{renderMarkdown(doc.content, onNavigate)}</article>
       </div>
     </section>
   );

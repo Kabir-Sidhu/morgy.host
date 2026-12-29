@@ -2,37 +2,39 @@ import { HOW_IT_WORKS_STEPS } from '../data/siteData';
 
 export function HowItWorksSection() {
   return (
-    <section
-      id="how-it-works"
-      className="border-b border-white/[0.06] bg-[#09090b] py-20 sm:py-24"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold tracking-wider text-indigo-400 uppercase">
-            Workflow
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
-            From code to online in three steps
-          </h2>
-          <p className="mt-3 text-base text-zinc-400">
-            No complex VPS configuration or SSH hardening required.
-          </p>
-        </div>
+    <section id="how-it-works" className="py-20 sm:py-28">
+      <div className="shell">
+        <h2 className="title max-w-[14em]">From code to online in three steps.</h2>
+        <p className="lede mt-5 text-mute">No VPS to configure. No SSH to harden.</p>
 
-        <div className="relative mt-14 grid gap-6 md:grid-cols-3">
-          {HOW_IT_WORKS_STEPS.map((step) => (
-            <div
-              key={step.number}
-              className="relative rounded-2xl border border-white/[0.07] bg-[#111114]/70 p-6 transition-colors hover:border-white/15"
-            >
-              <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-indigo-500/30 bg-indigo-500/10 font-mono text-xs font-semibold text-indigo-400">
-                {step.number}
-              </div>
-              <h3 className="mt-5 text-lg font-semibold text-zinc-100">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{step.description}</p>
-            </div>
-          ))}
-        </div>
+        <ol className="mt-12 grid sm:mt-16 md:grid-cols-3">
+          {HOW_IT_WORKS_STEPS.map((step, i) => {
+            const last = i === HOW_IT_WORKS_STEPS.length - 1;
+            return (
+              <li
+                key={step.title}
+                className="relative pb-10 pl-10 last:pb-0 md:pt-12 md:pr-10 md:pb-0 md:pl-0"
+              >
+                {!last && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-3 bottom-0 left-[11px] w-0.5 bg-ink md:right-0 md:bottom-auto md:left-0 md:h-0.5 md:w-auto md:top-[11px]"
+                  />
+                )}
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-0 left-0 size-6 rounded-full border-[5px] ${
+                    last ? 'border-live bg-live' : 'border-ink bg-white'
+                  }`}
+                />
+                <h3 className="text-[1.625rem] leading-tight font-semibold tracking-[-0.025em]">
+                  {step.title}
+                </h3>
+                <p className="mt-2 max-w-[24em] text-mute">{step.description}</p>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

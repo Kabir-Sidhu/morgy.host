@@ -1,92 +1,102 @@
-import { Check } from 'lucide-react';
-import { PRICING_PLANS } from '../data/siteData';
+import { PRICING_PLANS, type PricingPlan } from '../data/siteData';
+
+const LARGEST_RAM = Math.max(...PRICING_PLANS.map((p) => p.ramMb));
+
+/** Square whose area is proportional to the plan's memory. */
+function MemoryChip({ plan }: { plan: PricingPlan }) {
+  const side = Math.sqrt(plan.ramMb / LARGEST_RAM) * 112;
+  return (
+    <div className="flex items-end gap-3 sm:h-28">
+      <span
+        aria-hidden="true"
+        className={`shrink-0 ${plan.recommended ? 'bg-white' : 'bg-ink'}`}
+        style={{ width: side, height: side, borderRadius: side * 0.14 }}
+      />
+      <span className="leading-tight">
+        <span className="block text-xl font-semibold tracking-tight whitespace-nowrap">
+          {plan.specs.ram}
+        </span>
+        <span className={`text-[15px] ${plan.recommended ? 'text-white' : 'text-mute'}`}>memory</span>
+      </span>
+    </div>
+  );
+}
+
+function Plan({ plan }: { plan: PricingPlan }) {
+  const soft = plan.recommended ? 'text-white' : 'text-mute';
+  const rule = plan.recommended ? 'border-white/30' : 'border-line';
+
+  return (
+    <li
+      className={`row-span-6 grid grid-rows-subgrid gap-0 rounded-[28px] p-6 sm:p-7 ${
+        plan.recommended ? 'on-dark bg-accent text-white' : 'bg-white'
+      }`}
+    >
+      <div>
+        <div className="flex items-baseline justify-between gap-2">
+          <h3 className="text-xl font-semibold tracking-tight">{plan.name}</h3>
+          {plan.recommended && <span className="text-[15px] font-medium">Recommended</span>}
+        </div>
+        <p className="mt-2 flex items-baseline gap-2">
+          <span className="text-[3.5rem] leading-none font-[650] tracking-[-0.05em]">
+            {plan.price}
+          </span>
+          <span className={soft}>a month</span>
+        </p>
+      </div>
+
+      <p className={`mt-3 ${soft}`}>{plan.description}</p>
+
+      <div className="mt-6">
+        <MemoryChip plan={plan} />
+      </div>
+
+      <dl className="mt-6 text-[15px]">
+        {[
+          ['CPU', plan.specs.cpu],
+          ['Storage', plan.specs.storage],
+          ['Bandwidth', plan.specs.bandwidth],
+        ].map(([label, value]) => (
+          <div key={label} className={`flex justify-between gap-3 border-t py-2.5 ${rule}`}>
+            <dt className={soft}>{label}</dt>
+            <dd className="font-semibold">{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <a
+        href={plan.href}
+        className={`pill mt-3 w-full ${
+          plan.recommended ? 'bg-white text-ink hover:bg-[#e6e4fc]' : 'bg-ink text-white hover:bg-[#33363f]'
+        }`}
+      >
+        {plan.ctaLabel}
+      </a>
+
+      <ul className="mt-6 space-y-2 text-[15px] leading-snug">
+        {plan.features.map((feature) => (
+          <li key={feature}>{feature}</li>
+        ))}
+      </ul>
+    </li>
+  );
+}
 
 export function PricingSection() {
   return (
-    <section id="pricing" className="border-b border-white/[0.06] bg-[#09090b] py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold tracking-wider text-indigo-400 uppercase">
-            Pricing
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
-            Simple, predictable hosting plans
-          </h2>
-          <p className="mt-3 text-base text-zinc-400">
-            Start free while you build. Paid plans scale linearly at 512 MB RAM, 1 GB SSD, and
-            0.2 vCPU per dollar.
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:items-stretch">
+    <section id="pricing" className="bg-mist py-20 sm:py-28">
+      <div className="shell">
+        <h2 className="title max-w-[13em]">One dollar buys the same amount on every paid plan.</h2>
+        <p className="lede mt-5 max-w-[36em] text-mute">
+          Each dollar gets you 512 MB RAM, 1 GB SSD and 0.2 vCPU for 30 days. Start free while you
+          build.
+        </p>
+        <ul className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 xl:grid-cols-4">
           {PRICING_PLANS.map((plan) => (
-            <div
-              key={plan.id}
-              className={`relative flex flex-col rounded-2xl border p-6 transition-all duration-200 ${plan.recommended
-                  ? 'border-indigo-500/50 bg-[#111114] shadow-[0_0_40px_-15px_rgba(99,102,241,0.35)]'
-                  : 'border-white/[0.08] bg-[#111114]/70 hover:border-white/15'
-                }`}
-            >
-              {plan.recommended && (
-                <span className="absolute -top-3 right-6 rounded-full border border-indigo-400/40 bg-indigo-500 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-white uppercase">
-                  Recommended
-                </span>
-              )}
-
-              <div>
-                <h3 className="text-lg font-semibold text-zinc-100">{plan.name}</h3>
-                <div className="mt-3 flex items-baseline gap-1">
-                  <span className="text-4xl font-bold tracking-tight text-zinc-50">
-                    {plan.price}
-                  </span>
-                  <span className="text-sm text-zinc-400">{plan.period}</span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-400">{plan.description}</p>
-              </div>
-
-              {/* Resource Allocation Specs */}
-              <div className="mt-6 grid grid-cols-2 gap-2.5 rounded-xl border border-white/[0.06] bg-zinc-950/60 p-3.5 text-xs">
-                <div>
-                  <span className="text-zinc-500">Memory</span>
-                  <p className="mt-0.5 font-mono font-medium text-zinc-200">{plan.specs.ram}</p>
-                </div>
-                <div>
-                  <span className="text-zinc-500">CPU</span>
-                  <p className="mt-0.5 font-mono font-medium text-zinc-200">{plan.specs.cpu}</p>
-                </div>
-                <div>
-                  <span className="text-zinc-500">Storage</span>
-                  <p className="mt-0.5 font-mono font-medium text-zinc-200">{plan.specs.storage}</p>
-                </div>
-                <div>
-                  <span className="text-zinc-500">Bandwidth</span>
-                  <p className="mt-0.5 font-mono font-medium text-zinc-200">
-                    {plan.specs.bandwidth}
-                  </p>
-                </div>
-              </div>
-
-              <ul className="mt-6 flex-1 space-y-3 text-sm text-zinc-300">
-                {plan.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href={plan.href}
-                className={`mt-8 block w-full rounded-xl px-4 py-2.5 text-center text-sm font-semibold transition-all ${plan.recommended
-                  ? 'bg-indigo-500 text-white shadow-md shadow-indigo-500/20 hover:bg-indigo-400'
-                  : 'border border-white/10 bg-white/[0.04] text-zinc-100 hover:border-white/20 hover:bg-white/[0.08]'
-                  }`}
-              >
-                {plan.ctaLabel}
-              </a>
-            </div>
+            <Plan key={plan.id} plan={plan} />
           ))}
-        </div>
+        </ul>
+        <p className="mt-5 text-[15px] text-mute">Squares show each plan’s memory to scale.</p>
       </div>
     </section>
   );

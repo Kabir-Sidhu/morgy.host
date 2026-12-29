@@ -1,90 +1,106 @@
-import {
-  Clock,
-  Zap,
-  ShieldCheck,
-  HardDrive,
-  RotateCw,
-  FolderOpen,
-  type LucideIcon,
-} from 'lucide-react';
-
-interface FeatureItem {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-}
-
-const FEATURES: FeatureItem[] = [
+const FEATURES = [
   {
-    title: '24/7 Hosting',
-    description:
-      'Keep your Discord bot online on EU SSD infrastructure hosted in France without managing a VPS yourself.',
-    icon: Clock,
+    title: 'On around the clock.',
+    description: 'Your bot runs on SSD servers in France. You never have to manage a VPS.',
   },
   {
-    title: 'Instant Deployment',
+    title: 'Live in seconds.',
     description:
-      'Provision an isolated container in seconds with 12 pre-configured runtimes including Node.js, Python, Java, Bun, Go, and Rust ready to go.',
-    icon: Zap,
+      'Every bot gets its own isolated container, with Node.js, Python, Java, Bun, Go, Rust and six more runtimes set up.',
   },
   {
-    title: 'DDoS Protection',
+    title: 'Protected from DDoS.',
     description:
-      'Network-level DDoS mitigation and Cloudflare edge protection help absorb abusive traffic so your dashboard and bots stay reachable.',
-    icon: ShieldCheck,
+      'Network-level mitigation and Cloudflare’s edge absorb abusive traffic, so your bot and dashboard stay reachable.',
   },
   {
-    title: 'SSD Storage',
-    description:
-      'Fast SSD storage delivers quick package installs, snappy SQLite reads, and rapid container startups.',
-    icon: HardDrive,
+    title: 'Fast SSD storage.',
+    description: 'Packages install quickly, SQLite reads are snappy and containers start fast.',
   },
   {
-    title: 'Automatic Restarts',
-    description:
-      'Built-in process supervision detects unexpected crashes or exits and brings your bot back online automatically.',
-    icon: RotateCw,
+    title: 'Always watched.',
+    description: 'Process supervision catches crashes and unexpected exits, then brings your bot back automatically.',
   },
   {
-    title: 'Web File Manager & SFTP',
+    title: 'Files, your way.',
     description:
-      'Upload, edit, compress, and extract bot files in your browser or over SFTP, with an included backup slot on every plan.',
-    icon: FolderOpen,
+      'Upload, edit, zip and unzip in the browser or over SFTP. Every plan includes a backup slot.',
   },
 ];
 
+function CrashGraphic() {
+  return (
+    <figure className="rise relative mt-12 h-[300px] overflow-hidden rounded-[28px] bg-mist sm:mt-16 sm:h-[380px]">
+      <svg
+        viewBox="0 0 1000 380"
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full"
+        fill="none"
+        aria-hidden="true"
+      >
+        <g strokeWidth="5" strokeLinejoin="round" strokeLinecap="round">
+          <path
+            d="M-10 214 60 206 110 218 170 192 230 200 290 176 340 188 400 160V320"
+            stroke="var(--color-ink)"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M400 320H530"
+            stroke="#d6403a"
+            strokeDasharray="2 12"
+            vectorEffect="non-scaling-stroke"
+          />
+        </g>
+      </svg>
+      <svg
+        viewBox="0 0 1000 380"
+        preserveAspectRatio="none"
+        className="trace absolute inset-0 h-full w-full"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M530 320V206L590 194 650 208 710 184 780 196 840 172 910 186 1010 164"
+          stroke="var(--color-live)"
+          strokeWidth="5"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <figcaption className="absolute inset-0 text-[15px] sm:text-lg">
+        <span className="absolute top-6 left-6 font-semibold sm:top-9 sm:left-9">Running</span>
+        <span className="absolute top-6 left-[40%] -translate-x-1/2 text-center font-semibold text-[#b32f2a] sm:top-9">
+          Crash
+        </span>
+        <span className="absolute top-6 left-[53%] font-semibold text-[#157a40] sm:top-9">
+          Restarted automatically
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
 export function FeaturesSection() {
   return (
-    <section id="features" className="border-b border-white/[0.06] bg-[#09090b] py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-wider text-indigo-400 uppercase">
-            Infrastructure
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
-            Everything your bot needs to stay fast and online
-          </h2>
-          <p className="mt-3 text-base text-zinc-400">
-            Engineered around reliability and developer ergonomics—no bloated game-panel clutter.
-          </p>
-        </div>
+    <section id="features" className="pb-20 sm:pb-28">
+      <div className="shell">
+        <h2 className="title max-w-[15em]">If your bot crashes, it restarts itself.</h2>
+        <p className="lede mt-5 max-w-[36em] text-mute">
+          Built for reliability and for developers, without the clutter of a game panel.
+        </p>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((feature) => {
-            const Icon = feature.icon;
-            return (
-              <div
-                key={feature.title}
-                className="group rounded-2xl border border-white/[0.07] bg-[#111114]/70 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-500/30 hover:bg-[#111114]"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-500/20 bg-indigo-500/10 text-indigo-400 transition-colors group-hover:border-indigo-400/40 group-hover:bg-indigo-500/15">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 text-base font-semibold text-zinc-100">{feature.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{feature.description}</p>
-              </div>
-            );
-          })}
+        <CrashGraphic />
+
+        <div className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((feature) => (
+            <div key={feature.title}>
+              <h3 className="text-[1.375rem] leading-tight font-semibold tracking-[-0.02em]">
+                {feature.title}
+              </h3>
+              <p className="mt-2 text-mute">{feature.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

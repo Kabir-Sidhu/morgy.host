@@ -1,307 +1,288 @@
-import { useState } from 'react';
-import {
-  Terminal,
-  FolderOpen,
-  Sliders,
-  Play,
-  RotateCcw,
-  Square,
-  Cpu,
-  HardDrive,
-  Activity,
-  Wifi,
-  FileCode2,
-  Folder,
-  Copy,
-  Check,
-} from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Copy, File, Folder, Play, RotateCw, Square } from 'lucide-react';
 
-type DashboardTab = 'console' | 'files' | 'controls';
+type Tab = 'console' | 'files' | 'controls';
+type Status = 'running' | 'starting' | 'stopped';
 
-const CONSOLE_LOGS = [
-  { time: '14:22:01', level: 'INFO', color: 'text-zinc-400', text: 'Starting container morgy-bot-01 (Node.js v22.14.0)...' },
-  { time: '14:22:02', level: 'BUILD', color: 'text-indigo-400', text: 'Verified package-lock.json • 0 vulnerabilities found' },
-  { time: '14:22:03', level: 'GATEWAY', color: 'text-indigo-400', text: 'Connecting to wss://gateway.discord.gg/?v=10&encoding=json' },
-  { time: '14:22:04', level: 'READY', color: 'text-emerald-400', text: 'Logged in as MorgyHelper#8821 across 318 guilds (1,420ms)' },
-  { time: '14:22:18', level: 'CMD', color: 'text-zinc-300', text: '/moderation warn executed in #general (latency: 14ms)' },
-  { time: '14:23:05', level: 'HEARTBEAT', color: 'text-zinc-500', text: 'ACK received • WS ping 18ms • Memory 248.2 MB / 2048 MB' },
+interface Log {
+  time: string;
+  level: string;
+  text: string;
+}
+
+const TABS: { id: Tab; label: string }[] = [
+  { id: 'console', label: 'Console' },
+  { id: 'files', label: 'Files' },
+  { id: 'controls', label: 'Startup' },
+];
+
+const INITIAL_LOGS: Log[] = [
+  { time: '14:22:01', level: 'INFO', text: 'Starting container morgy-bot-01 (Node.js v22.14.0)' },
+  { time: '14:22:02', level: 'BUILD', text: 'Verified package-lock.json, 0 vulnerabilities found' },
+  { time: '14:22:03', level: 'GATEWAY', text: 'Connecting to wss://gateway.discord.gg/?v=10&encoding=json' },
+  { time: '14:22:04', level: 'READY', text: 'Logged in as MorgyHelper#8821 across 318 guilds (1,420 ms)' },
+  { time: '14:22:18', level: 'CMD', text: '/moderation warn executed in #general (latency 14 ms)' },
+  { time: '14:23:05', level: 'HEARTBEAT', text: 'ACK received, ping 18 ms, memory 248.2 MB / 2048 MB' },
 ];
 
 const FILES = [
-  { name: 'src/', type: 'dir', size: '—', updated: '2 mins ago' },
-  { name: 'commands/', type: 'dir', size: '—', updated: '1 hour ago' },
-  { name: 'index.js', type: 'file', size: '4.2 KB', updated: '2 mins ago' },
-  { name: 'package.json', type: 'file', size: '1.1 KB', updated: '3 days ago' },
-  { name: '.env', type: 'file', size: '0.4 KB', updated: '3 days ago' },
-  { name: 'bot.sqlite', type: 'file', size: '18.6 MB', updated: 'Just now' },
+  { name: 'src/', dir: true, size: '', updated: '2 mins ago' },
+  { name: 'commands/', dir: true, size: '', updated: '1 hour ago' },
+  { name: 'index.js', dir: false, size: '4.2 KB', updated: '2 mins ago' },
+  { name: 'package.json', dir: false, size: '1.1 KB', updated: '3 days ago' },
+  { name: '.env', dir: false, size: '0.4 KB', updated: '3 days ago' },
+  { name: 'bot.sqlite', dir: false, size: '18.6 MB', updated: 'Just now' },
 ];
 
-export function DashboardShowcase() {
-  const [activeTab, setActiveTab] = useState<DashboardTab>('console');
-  const [copiedIp, setCopiedIp] = useState(false);
+const STARTUP_COMMAND = 'npm run start -- --shard=auto';
+const START_DELAY_MS = 1400;
+const DEMO_CLOCK_START = 14 * 3600 + 23 * 60 + 5;
 
-  const handleCopyIp = () => {
-    navigator.clipboard?.writeText('npm run start -- --shard=auto');
-    setCopiedIp(true);
-    setTimeout(() => setCopiedIp(false), 1800);
+const STATUS: Record<Status, { label: string; dot: string }> = {
+  running: { label: 'Running', dot: 'bg-[#3ddc84]' },
+  starting: { label: 'Starting', dot: 'bg-[#f5c04a]' },
+  stopped: { label: 'Stopped', dot: 'bg-[#8b909b]' },
+};
+
+const formatClock = (s: number) =>
+  [s / 3600, (s / 60) % 60, s % 60].map((n) => String(Math.floor(n)).padStart(2, '0')).join(':');
+
+function Meter({ label, value, limit, percent }: { label: string; value: string; limit: string; percent?: number }) {
+  return (
+    <div className="px-5 py-4 sm:px-6">
+      <p className="text-sm text-[#a5a9b3]">{label}</p>
+      <p className="mt-0.5 text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
+      <p className="text-sm text-[#a5a9b3]">{limit}</p>
+      {percent !== undefined && (
+        <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/15">
+          <div
+            className="h-full origin-left rounded-full bg-white transition-transform duration-700 ease-soft"
+            style={{ transform: `scaleX(${percent / 100})` }}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function DashboardShowcase() {
+  const [tab, setTab] = useState<Tab>('console');
+  const [status, setStatus] = useState<Status>('running');
+  const [logs, setLogs] = useState(INITIAL_LOGS);
+  const [copied, setCopied] = useState(false);
+  const clock = useRef(DEMO_CLOCK_START);
+  const startTimer = useRef<number>(undefined);
+  const copyTimer = useRef<number>(undefined);
+  const consoleRef = useRef<HTMLDivElement>(null);
+
+  useEffect(
+    () => () => {
+      clearTimeout(startTimer.current);
+      clearTimeout(copyTimer.current);
+    },
+    [],
+  );
+
+  useEffect(() => {
+    const el = consoleRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [logs, tab]);
+
+  const log = (level: string, text: string) => {
+    clock.current += 2;
+    const entry = { time: formatClock(clock.current), level, text };
+    setLogs((prev) => [...prev, entry].slice(-40));
   };
 
+  const start = (message: string) => {
+    setTab('console');
+    setStatus('starting');
+    log('INFO', message);
+    clearTimeout(startTimer.current);
+    startTimer.current = window.setTimeout(() => {
+      setStatus('running');
+      log('READY', 'Logged in as MorgyHelper#8821 across 318 guilds');
+    }, START_DELAY_MS);
+  };
+
+  const stop = () => {
+    clearTimeout(startTimer.current);
+    setTab('console');
+    setStatus('stopped');
+    log('INFO', 'Container stopped');
+  };
+
+  const copyCommand = async () => {
+    try {
+      await navigator.clipboard.writeText(STARTUP_COMMAND);
+    } catch {
+      return;
+    }
+    setCopied(true);
+    clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopied(false), 1800);
+  };
+
+  const onTabKeyDown = (e: React.KeyboardEvent) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    const index = TABS.findIndex((t) => t.id === tab);
+    const next = TABS[(index + step + TABS.length) % TABS.length].id;
+    setTab(next);
+    document.getElementById(`panel-tab-${next}`)?.focus();
+  };
+
+  const running = status === 'running';
+  const action =
+    'inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-[15px] font-semibold transition-colors hover:bg-white/20 disabled:opacity-45 disabled:hover:bg-white/10';
+
   return (
-    <section
-      id="dashboard"
-      className="relative overflow-hidden border-b border-white/[0.06] bg-[#09090b] py-20 sm:py-28"
-    >
-      {/* Subtle center glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[780px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-500/10 blur-[130px]"
-      />
+    <section id="dashboard" className="on-dark bg-night py-20 text-white sm:py-28">
+      <div className="shell">
+        <h2 className="title max-w-[14em]">One panel runs the whole thing.</h2>
+        <p className="lede mt-5 max-w-[36em] text-[#b4b8c1]">
+          Read live logs, watch CPU and memory, manage files and control your bot. Try the buttons.
+        </p>
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold tracking-wider text-indigo-400 uppercase">
-            Control Panel
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
-            A clean, fast dashboard built for developers
-          </h2>
-          <p className="mt-3 text-base text-zinc-400">
-            Inspect live logs, monitor CPU and memory in real time, manage files, and control your
-            bot process from one responsive interface.
-          </p>
-        </div>
-
-        {/* Large Dashboard Mockup Frame */}
-        <div className="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-[#111114] shadow-2xl shadow-black/70">
-          {/* Top Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.07] bg-zinc-950/60 px-5 py-4">
-            <div className="flex items-center gap-3">
-              <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-sm font-semibold text-zinc-100">
-                    morgy-helper-prod
-                  </span>
-                  <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-zinc-400">
-                    Node.js 22
-                  </span>
-                </div>
-                <p className="text-xs text-zinc-500">France • EU Node • Container #84a2f</p>
-              </div>
+        <div className="rise mt-12 overflow-hidden rounded-[28px] bg-panel sm:mt-16">
+          <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-6">
+            <div>
+              <h3 className="flex flex-wrap items-center gap-x-3 text-xl font-semibold tracking-tight">
+                morgy-helper-prod
+                <span role="status" className="inline-flex items-center gap-2 text-[15px] font-medium">
+                  <span className={`size-2.5 rounded-full ${STATUS[status].dot}`} />
+                  {STATUS[status].label}
+                </span>
+              </h3>
+              <p className="text-[15px] text-[#a5a9b3]">Node.js 22, France, container #84a2f</p>
             </div>
+            <div className="flex gap-2">
+              {status === 'stopped' ? (
+                <button type="button" className={action} onClick={() => start('Starting container morgy-bot-01')}>
+                  <Play className="size-4 fill-current" strokeWidth={0} />
+                  Start
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className={action}
+                    disabled={!running}
+                    onClick={() => start('Restarting container morgy-bot-01')}
+                  >
+                    <RotateCw className="size-4" />
+                    Restart
+                  </button>
+                  <button type="button" className={action} onClick={stop}>
+                    <Square className="size-3.5 fill-current" strokeWidth={0} />
+                    Stop
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
 
-            {/* Server Controls */}
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-400">
-                <Play className="h-3.5 w-3.5 fill-current" />
-                Running
-              </span>
+          <div className="grid grid-cols-2 border-y border-white/10 lg:grid-cols-4">
+            <Meter label="CPU" value={running ? '14.2%' : '0%'} limit="of 0.8 vCPU" percent={running ? 14 : 0} />
+            <Meter label="Memory" value={running ? '248 MB' : '0 MB'} limit="of 2,048 MB" percent={running ? 12 : 0} />
+            <Meter label="SSD storage" value="412 MB" limit="of 4 GB" percent={10} />
+            <Meter label="Network" value={running ? '18 ms' : 'Offline'} limit="gateway ping" />
+          </div>
+
+          <div role="tablist" aria-label="Panel views" className="flex gap-1 px-3 pt-3 sm:px-4">
+            {TABS.map((t) => (
               <button
+                key={t.id}
                 type="button"
-                onClick={() => setActiveTab('console')}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:bg-white/[0.08]"
+                role="tab"
+                id={`panel-tab-${t.id}`}
+                aria-selected={tab === t.id}
+                aria-controls="panel-view"
+                tabIndex={tab === t.id ? 0 : -1}
+                onClick={() => setTab(t.id)}
+                onKeyDown={onTabKeyDown}
+                className={`min-h-11 rounded-full px-4 text-[15px] font-semibold transition-colors ${
+                  tab === t.id ? 'bg-white text-ink' : 'text-[#b4b8c1] hover:text-white'
+                }`}
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Restart
+                {t.label}
               </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('controls')}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition-colors hover:bg-rose-500/20"
+            ))}
+          </div>
+
+          <div
+            id="panel-view"
+            role="tabpanel"
+            aria-labelledby={`panel-tab-${tab}`}
+            className="h-[300px] px-5 py-5 sm:px-6"
+          >
+            {tab === 'console' && (
+              <div
+                ref={consoleRef}
+                tabIndex={0}
+                aria-label="Console output"
+                className="h-full overflow-y-auto font-mono text-[13px] leading-7 sm:text-sm sm:leading-8"
               >
-                <Square className="h-3 w-3 fill-current" />
-                Stop
-              </button>
-            </div>
-          </div>
-
-          {/* Resource Monitoring Strip */}
-          <div className="grid grid-cols-2 gap-px border-b border-white/[0.07] bg-white/[0.06] lg:grid-cols-4">
-            <div className="bg-[#111114] p-4 sm:px-5">
-              <div className="flex items-center justify-between text-xs text-zinc-400">
-                <span>CPU Usage</span>
-                <Cpu className="h-4 w-4 text-indigo-400" />
-              </div>
-              <div className="mt-1.5 flex items-baseline justify-between">
-                <span className="font-mono text-lg font-semibold text-zinc-100">14.2%</span>
-                <span className="font-mono text-xs text-zinc-500">/ 0.8 vCPU</span>
-              </div>
-              <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
-                <div className="h-full w-[14%] rounded-full bg-indigo-500" />
-              </div>
-            </div>
-
-            <div className="bg-[#111114] p-4 sm:px-5">
-              <div className="flex items-center justify-between text-xs text-zinc-400">
-                <span>Memory (RAM)</span>
-                <Activity className="h-4 w-4 text-emerald-400" />
-              </div>
-              <div className="mt-1.5 flex items-baseline justify-between">
-                <span className="font-mono text-lg font-semibold text-zinc-100">248 MB</span>
-                <span className="font-mono text-xs text-zinc-500">/ 2,048 MB</span>
-              </div>
-              <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
-                <div className="h-full w-[12%] rounded-full bg-emerald-500" />
-              </div>
-            </div>
-
-            <div className="bg-[#111114] p-4 sm:px-5">
-              <div className="flex items-center justify-between text-xs text-zinc-400">
-                <span>SSD Storage</span>
-                <HardDrive className="h-4 w-4 text-zinc-400" />
-              </div>
-              <div className="mt-1.5 flex items-baseline justify-between">
-                <span className="font-mono text-lg font-semibold text-zinc-100">412 MB</span>
-                <span className="font-mono text-xs text-zinc-500">/ 4 GB</span>
-              </div>
-              <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
-                <div className="h-full w-[10%] rounded-full bg-zinc-400" />
-              </div>
-            </div>
-
-            <div className="bg-[#111114] p-4 sm:px-5">
-              <div className="flex items-center justify-between text-xs text-zinc-400">
-                <span>Network I/O</span>
-                <Wifi className="h-4 w-4 text-sky-400" />
-              </div>
-              <div className="mt-1.5 flex items-baseline justify-between">
-                <span className="font-mono text-lg font-semibold text-zinc-100">18 ms</span>
-                <span className="font-mono text-xs text-zinc-500">WS Gateway</span>
-              </div>
-              <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
-                <div className="h-full w-[28%] rounded-full bg-sky-500" />
-              </div>
-            </div>
-          </div>
-
-          {/* Interactive Panel Tabs */}
-          <div className="flex items-center gap-1 border-b border-white/[0.07] bg-zinc-950/40 px-4 pt-2">
-            <button
-              type="button"
-              onClick={() => setActiveTab('console')}
-              className={`inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 text-xs font-medium transition-colors ${
-                activeTab === 'console'
-                  ? 'border-indigo-400 text-zinc-100'
-                  : 'border-transparent text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              <Terminal className="h-3.5 w-3.5" />
-              Server Console
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('files')}
-              className={`inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 text-xs font-medium transition-colors ${
-                activeTab === 'files'
-                  ? 'border-indigo-400 text-zinc-100'
-                  : 'border-transparent text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              <FolderOpen className="h-3.5 w-3.5" />
-              File Manager
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('controls')}
-              className={`inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 text-xs font-medium transition-colors ${
-                activeTab === 'controls'
-                  ? 'border-indigo-400 text-zinc-100'
-                  : 'border-transparent text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              <Sliders className="h-3.5 w-3.5" />
-              Server Controls
-            </button>
-          </div>
-
-          {/* Tab Content Area */}
-          <div className="p-5">
-            {activeTab === 'console' && (
-              <div className="rounded-xl border border-white/[0.06] bg-[#09090b] p-4 font-mono text-xs leading-6">
-                <div className="space-y-1.5 overflow-x-auto">
-                  {CONSOLE_LOGS.map((log, i) => (
-                    <div key={i} className="flex min-w-[540px] items-start gap-3">
-                      <span className="shrink-0 text-zinc-600">[{log.time}]</span>
-                      <span className={`w-20 shrink-0 font-semibold ${log.color}`}>
-                        {log.level}
-                      </span>
-                      <span className="text-zinc-300">{log.text}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 flex items-center gap-2 border-t border-white/[0.06] pt-3 text-zinc-500">
-                  <span className="text-indigo-400">&gt;</span>
-                  <span>Type a console command or view live stdout...</span>
-                </div>
-              </div>
-            )}
-
-            {activeTab === 'files' && (
-              <div className="overflow-hidden rounded-xl border border-white/[0.06] bg-[#09090b]">
-                <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5 text-xs text-zinc-400">
-                  <span className="font-mono">/home/container</span>
-                  <span>6 items</span>
-                </div>
-                <div className="divide-y divide-white/[0.05]">
-                  {FILES.map((file) => (
-                    <div
-                      key={file.name}
-                      className="flex items-center justify-between px-4 py-2.5 text-xs transition-colors hover:bg-white/[0.02]"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        {file.type === 'dir' ? (
-                          <Folder className="h-4 w-4 text-indigo-400" />
-                        ) : (
-                          <FileCode2 className="h-4 w-4 text-zinc-400" />
-                        )}
-                        <span className="font-mono text-zinc-200">{file.name}</span>
-                      </div>
-                      <div className="flex items-center gap-6 text-zinc-500">
-                        <span className="font-mono">{file.size}</span>
-                        <span className="hidden w-24 text-right sm:inline">{file.updated}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {activeTab === 'controls' && (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-white/[0.06] bg-[#09090b] p-4">
-                  <p className="text-xs font-medium text-zinc-400">Startup Command</p>
-                  <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-zinc-900/70 px-3 py-2">
-                    <span className="truncate font-mono text-xs text-zinc-200">
-                      npm run start -- --shard=auto
+                {logs.map((entry, i) => (
+                  <div key={`${entry.time}-${i}`} className="grid grid-cols-[auto_1fr] gap-x-4 sm:grid-cols-[auto_6rem_1fr]">
+                    <span className="text-[#8b909b]">{entry.time}</span>
+                    <span className={entry.level === 'READY' ? 'text-[#3ddc84]' : 'text-[#a5a9b3]'}>
+                      {entry.level}
                     </span>
+                    <span className="col-span-2 mb-2 leading-snug break-words sm:col-span-1 sm:mb-0 sm:leading-8">
+                      {entry.text}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {tab === 'files' && (
+              <div className="h-full overflow-y-auto">
+                <ul>
+                  {FILES.map((file) => (
+                    <li
+                      key={file.name}
+                      className="grid grid-cols-[1.25rem_1fr_auto] items-center gap-x-3 border-b border-white/10 py-2.5 last:border-0 sm:grid-cols-[1.25rem_1fr_6rem_7rem]"
+                    >
+                      {file.dir ? (
+                        <Folder aria-hidden="true" className="size-5 fill-current" strokeWidth={0} />
+                      ) : (
+                        <File aria-hidden="true" className="size-5 text-[#a5a9b3]" strokeWidth={1.75} />
+                      )}
+                      <span className="font-medium">{file.name}</span>
+                      <span className="text-right text-[15px] text-[#a5a9b3] tabular-nums">{file.size}</span>
+                      <span className="hidden text-right text-[15px] text-[#a5a9b3] sm:block">{file.updated}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {tab === 'controls' && (
+              <dl className="h-full space-y-6 overflow-y-auto pt-1">
+                <div>
+                  <dt className="text-[15px] text-[#a5a9b3]">Startup command</dt>
+                  <dd className="mt-1.5 flex items-center justify-between gap-3 rounded-2xl bg-white/[0.07] py-1 pr-1 pl-4">
+                    <code className="min-w-0 truncate font-mono text-sm">{STARTUP_COMMAND}</code>
                     <button
                       type="button"
-                      onClick={handleCopyIp}
-                      aria-label="Copy startup command"
-                      className="shrink-0 text-zinc-400 transition-colors hover:text-zinc-100"
+                      onClick={copyCommand}
+                      aria-label={copied ? 'Copied' : 'Copy startup command'}
+                      className="grid size-11 shrink-0 place-items-center rounded-xl transition-colors hover:bg-white/10"
                     >
-                      {copiedIp ? (
-                        <Check className="h-3.5 w-3.5 text-emerald-400" />
-                      ) : (
-                        <Copy className="h-3.5 w-3.5" />
-                      )}
+                      {copied ? <Check className="size-5 text-[#3ddc84]" /> : <Copy className="size-5" />}
                     </button>
-                  </div>
-                  <p className="mt-2 text-xs text-zinc-500">
-                    Automatically restarts on non-zero exit codes.
-                  </p>
+                  </dd>
+                  <dd className="mt-1.5 text-[15px] text-[#a5a9b3]">
+                    Restarts automatically on any non-zero exit code.
+                  </dd>
                 </div>
-
-                <div className="rounded-xl border border-white/[0.06] bg-[#09090b] p-4">
-                  <p className="text-xs font-medium text-zinc-400">Node Region</p>
-                  <p className="mt-2 rounded-lg border border-white/[0.06] bg-zinc-900/70 px-3 py-2 font-mono text-xs text-zinc-200">
-                    France • EU (SSD)
-                  </p>
-                  <p className="mt-2 text-xs text-zinc-500">
-                    Upload and manage your files directly through the web file manager.
-                  </p>
+                <div>
+                  <dt className="text-[15px] text-[#a5a9b3]">Region</dt>
+                  <dd className="mt-0.5 text-xl font-semibold">France, EU</dd>
                 </div>
-              </div>
+              </dl>
             )}
           </div>
         </div>
